@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>索引分框 · 独立工作台</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#66758a;--line:#dce4ed;--primary:#4f46e5;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--ink)}button:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--primary);color:white;border-color:var(--primary)}button.primary:hover:not(:disabled){color:white;background:#4338ca}input[type=number]{width:80px}input,select{border:1px solid var(--line);padding:5px;border-radius:6px}input[type=checkbox]{accent-color:var(--primary)}textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical;line-height:1.6}textarea:focus,input:focus,button:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:12px 0}p{margin:8px 0}small,.muted{color:var(--muted)}.top{padding:20px 24px;background:linear-gradient(120deg,#fff,#edf0ff);border-bottom:1px solid var(--line)}.top p{margin:4px 0}.shell{padding:18px 24px;max-width:1900px;margin:auto}.panel,details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:10px}.toolbar,.index-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}.toolbar label,.index-controls label{display:flex;gap:6px;align-items:center}.workspace{display:grid;grid-template-columns:minmax(400px,.9fr) minmax(420px,1.1fr);gap:18px;align-items:start}#jsonInput{height:190px;font:13px/1.6 Consolas,monospace}#jsonStatus,#indexStatus{white-space:pre-wrap;background:#eef2ff;border-left:3px solid #818cf8;padding:10px;border-radius:6px}#dataSummary{font-size:13px;color:var(--muted)}#pdfPanel{position:sticky;top:12px;padding:0;overflow:hidden}#pdfPanel .pdf-head{padding:12px 14px;border-bottom:1px solid var(--line)}#pdfScroll{height:calc(100vh - 190px);min-height:420px;overflow:auto;background:#dce3eb;padding:12px}.pdf-sheet{position:relative;margin:0 auto;box-shadow:0 3px 15px #24304a25;background:white}.pdf-sheet canvas{display:block}.pdf-sheet svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}.pdf-box{fill:transparent;stroke:#3b82f6;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}.pdf-box.active{stroke:#dc2626;stroke-width:3;fill:#ef444420}.pdf-box.is-tiny{stroke:#ea580c}.index-preview-box{fill:#8b5cf614;stroke:#7c3aed;stroke-width:1.5;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;cursor:pointer}.index-preview-box.is-off{opacity:.3}.index-preview-box.is-tiny{stroke:#ea580c;fill:#fb923c25}.index-preview-box.is-selected{stroke:#db2777;stroke-width:3;fill:#ec489925}.index-selected-label{fill:#be185d;stroke:white;stroke-width:2;paint-order:stroke;pointer-events:none}.index-selecting svg{cursor:crosshair}.index-picking-old .pdf-box{fill:#06b6d410;cursor:copy}#indexOldFrames{max-height:210px;overflow:auto}#indexOldFrames label{display:flex;align-items:center;gap:8px;padding:6px;border-radius:5px}#indexOldFrames label.is-selected{background:#fee2e2}#indexRegions button{margin:3px;font-size:12px}.index-text-card,.index-source-review{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.index-text-card header{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.index-text-card header label{font-weight:600;margin-right:auto}.index-text-card header button{font-size:12px;padding:4px 7px}.index-text-card textarea{min-height:90px}.index-text-card.is-selected{border-color:#ec4899;background:#fdf2f8}.index-text-card.is-off{opacity:.55}.index-text-card.is-tiny{border-left:4px solid #ea580c}.index-source-review{background:#f8fafc}.index-source-review.is-retained{border-left:3px solid #f59e0b}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font:13px/1.6 Consolas,monospace}.index-actions{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.index-actions button{width:100%;font-weight:bold}#indexTinyResults button{display:block;margin:5px 0;text-align:left}.notice{color:#9a5a12;background:#fff7e6;padding:8px;border-radius:6px}.empty{padding:50px 20px;text-align:center;color:var(--muted)}[hidden]{display:none!important}@media(max-width:1000px){.workspace{grid-template-columns:1fr}#pdfPanel{position:relative;top:0}.shell{padding:12px}#pdfScroll{height:65vh}.top{padding:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.pdf-link-panel{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12px}.pdf-link-url{display:block;overflow-wrap:anywhere;max-height:70px;overflow:auto;color:var(--muted);font:12px/1.5 Consolas,monospace}.pdf-download-link{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;color:var(--primary);text-decoration:none}.pdf-download-link:hover{border-color:var(--primary)}#pdfLoadStatus{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:var(--muted)}.pdf-link-panel details{padding:8px;margin:8px 0 0}
+@media(min-width:1001px){#pdfPanel{height:calc(100vh - 24px);display:flex;flex-direction:column;min-height:0}#pdfPanel .pdf-head{flex-shrink:0;max-height:55%;overflow:auto}#pdfScroll{height:auto;min-height:0;flex:1}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" onerror="this.dataset.failed='1'"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" onerror="this.dataset.failed='1'"></script>
+</head>
+<body>
+<header class="top"><h1>索引分框工作台</h1><p class="muted">圈选正文栏 → 像素分行 → 核对原文 → 整批写入。仅索引功能，不进行文字识别。</p></header>
+<main class="shell">
+<section class="panel">
+<div class="toolbar"><button id="readFile">从文件读取 JSON</button><button id="readClipboard">从剪贴板读取 JSON</button><button id="validateJson">校验结构</button><button id="applyJson" class="primary">应用 JSON</button><button id="copyJson">复制完整 JSON</button><button id="downloadJson">下载完整 JSON</button></div>
+<details id="jsonPanel" open><summary>显示 / 隐藏 JSON 输入</summary>
+<input id="jsonFile" type="file" accept=".json,.txt,application/json" hidden>
+<textarea id="jsonInput" spellcheck="false" aria-label="标注 JSON 输入" placeholder="粘贴含 contents 或 annotation_ocr_result.contents 的完整 JSON。读取只填输入，点击应用后才加载数据。"></textarea>
+</details>
+<p id="jsonStatus" role="status" aria-live="polite">请导入 JSON，并点击「应用 JSON」。本地加载 PDF 为主要入口；应用 JSON 后会尝试插件桥接读取其中的 PDF 地址，失败可下载后手动加载。JSON 和本地文件不上传。刷新 / 关闭前请下载 JSON。</p><p id="dataSummary">尚未应用数据。</p>
+</section>
+<div class="workspace">
+<section id="indexTool" class="panel">
+<h2>索引区域与分框</h2>
+<div class="index-controls"><button id="indexChoose">圈选一栏</button><button id="indexPickOld">在 PDF 上点选旧栏框</button><button id="indexClear">清空区域 / 候选</button><button id="indexDetect" class="primary">检测所有栏</button></div>
+<p class="muted">每栏分别圈选，可选多栏。阅读顺序为左栏读完再读右栏。坐标始终按 150DPI 计算，不受预览缩放影响。</p><div id="indexRegions"></div>
+<details open><summary>旧栏框</summary><button id="indexAddOld">添加勾选的旧框</button><div id="indexOldFrames"></div><p class="muted">点选或勾选只添加检测范围，不立即删除原框。</p></details>
+<details><summary>检测与续行参数</summary>
+<div class="index-controls"><label>黑字阈值 <input id="indexThreshold" type="number" min="20" max="240" value="160"></label><label>行间间隙 <input id="indexGap" type="number" min="0" max="20" value="1"></label><label>最少墨点 / 行 <input id="indexInk" type="number" min="1" max="100" value="3"></label></div>
+<div class="index-controls"><label>外扩 px <input id="indexPadding" type="number" min="0" max="20" value="1"></label><label>顶部留白 <input id="indexTopPadding" type="number" min="0" max="30" value="3"></label><label>底部留白 <input id="indexBottomPadding" type="number" min="0" max="30" value="3"></label></div>
+<div class="index-controls"><label>续行 <select id="indexMerge"><option value="none">逐行（默认，手动合并）</option><option value="indent">按缩进推测续行</option></select></label><label>缩进 px <input id="indexIndent" type="number" min="1" max="100" placeholder="自动"></label></div>
+<label><input id="indexFragments" type="checkbox" checked> 字母点 / 尾部碎片保护</label><p class="muted">依据上下主行距离及实际墨迹对齐归并小点和尾部；歧义保留，不自动删除。留白会避让相邻检测行。</p>
+</details>
+<details><summary>极小框提示</summary><div class="index-controls"><label>宽 ≤ px <input id="indexTinyWidth" type="number" min="1" max="500" placeholder="自动"></label><label>高 ≤ px <input id="indexTinyHeight" type="number" min="1" max="500" placeholder="自动"></label><label>面积 ≤ px² <input id="indexTinyArea" type="number" min="1" max="250000" placeholder="自动"></label></div><p id="indexTinySummary"></p><div class="toolbar"><button id="indexNextTiny">定位下一个极小候选</button><button id="indexScanTiny">扫描本页旧框</button></div><div id="indexTinyResults"></div></details>
+<div class="index-controls"><label>type <select id="indexType"><option>paragraph</option><option>contents</option><option>list</option><option>reference</option></select></label><label>location <select id="indexLocation"><option>main</option><option>sidebar</option><option>footnote</option></select></label></div>
+<label><input id="indexReplace" type="checkbox" checked> 分框后替换原框（默认）</label>
+<div class="index-controls"><label>原文分配 <select id="indexTextMode"><option value="lines">一行一框，余文放末框</option><option value="keep">保留原框，新框留空</option></select></label><label><input id="indexLiteralNewlines" type="checkbox"> 将字面 \n 作为换行分配（双重转义原文）</label></div>
+<div class="index-controls"><label>整批插入 <select id="indexInsert"><option value="auto">原框所在位置（默认）</option></select></label></div>
+<div id="indexConflictActions" class="notice" hidden><p id="indexConflictSummary"></p><button id="indexResolve">将重叠旧框加入替换名单</button><button id="indexClearReplacements">取消额外替换</button></div>
+<p id="indexStatus" role="status" aria-live="polite">请应用 JSON 并加载本地 PDF，再圈选或点选旧栏框。</p><p id="indexSelection" class="muted"></p>
+<section id="indexTextReview"><h3>文本候选与核对</h3><p id="indexTextSummary"></p><p class="muted">每个原框的 text 按真实换行拆分，第 1 行填对应第 1 框、第 2 行填第 2 框，依次分配；不按框内检测行数取多行，只有最后一框承接余文，多出的新框留空。中间空行占一框，末尾一个换行不额外占框。行数不一致只提示、不拦截。字面反斜杠+n 默认不拆；若原文只有这种分隔符，请勾选「将字面 \n 作为换行分配」。选项仅影响自动分配，不改原框；公式 / 代码可能含同样字符，请核对。手工编辑仍优先，可点击「恢复自动分配」，最后统一确认写入。</p><div id="indexTextCards"></div>
+<details><summary>原框文本与替换核对</summary><div id="indexTextSources"></div></details>
+<button id="indexBackup">下载原框备份</button></section>
+<div class="index-actions"><p id="indexApplyReason"></p><button id="indexApply" class="primary" disabled>确认写入</button></div><div class="toolbar"><button id="indexUndo" disabled>撤销本次分框写入</button></div>
+<p class="muted">本页写入后从 0 连续编号，其余旧框相对顺序保留。跨页关联迁移到首个新框。整批撤销只允许在之后没有编辑、切页或更换文件时使用。</p>
+</section>
+<aside id="pdfPanel" class="panel"><div class="pdf-head"><h2>PDF 原图</h2><div class="toolbar"><button id="loadPdf">本地加载 PDF</button><span id="pdfName" class="muted"></span></div><input id="pdfFile" type="file" accept=".pdf,application/pdf" hidden>
+<div class="toolbar"><button id="prevPage">上一页</button><label>PDF 页 <input id="pdfPage" type="number" min="1" value="1"></label><button id="goPage">切换</button><button id="nextPage">下一页</button><span id="pdfPageInfo"></span></div>
+<div class="toolbar"><button id="zoomOut">−</button><label>缩放 <input id="zoomValue" type="number" min="25" max="300" step="25" value="100"> %</label><button id="zoomIn">＋</button><button id="zoomFit">适配宽度</button></div><small>100% = 适配宽度 · page / index 为 0 基 · 蓝色旧框 / 紫色候选 / 橙色极小框</small>
+<div class="pdf-link-panel"><b>JSON 中的 PDF 地址</b><span id="pdfLinkUrl" class="pdf-link-url">应用 JSON 后显示下载链接。</span><div class="toolbar"><a id="pdfDownload" class="pdf-download-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>下载 / 打开 PDF</a><button id="retryPdfBridge" disabled>尝试插件读取</button><button id="cancelPdfBridge" hidden>取消自动读取</button></div><p id="pdfLoadStatus" role="status" aria-live="polite">优先使用「本地加载 PDF」，也可在应用 JSON 后自动尝试插件读取。</p><small>跨域链接可能先在新标签页打开 PDF，请使用浏览器下载，再点击上方「本地加载 PDF」。不会自动弹出下载窗口。</small><details><summary>插件桥接与失败处理</summary><p>支持 AGI PDF 修复版与 Lite 的 PDF 中转协议，仅发送 PDF 地址，不发送 JSON、文字或本地文件，不调用 OCR / 回填接口。请仅应用可信 JSON，自动读取会请求其中的 PDF 地址。</p><p>插件必须向当前页面注入桥接，并获准访问 PDF 网站。GitHub Pages / 自定义域名需包含在插件的网页匹配范围中；本地 HTML 需在扩展详情开启「允许访问文件网址」。修改插件权限后刷新本页再重试。</p><p>未安装插件、桥接未注入、网络 / 登录失败或链接过期时，请点击「下载 / 打开 PDF」。若新标签页也打不开，请检查网络、登录或重新获取链接。自动读取失败不影响 JSON；本地 PDF 不会被自动覆盖。</p></details></div></div><div id="pdfScroll"><div class="empty">选择本地 PDF 后显示当前页。</div></div></aside>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), clone=value=>JSON.parse(JSON.stringify(value));
+const PDF_CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+const PDFJS_LOAD_OPTS={cMapUrl:PDF_CDN+'cmaps/',cMapPacked:true,standardFontDataUrl:PDF_CDN+'standard_fonts/',isEvalSupported:false};
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_CDN+'build/pdf.worker.min.js';
+let allItems=[], _lastValidOriginalData=null, inputBaseline=null, pdfToolRevision=0, uidSequence=0;
+const inheritedPageItems=new WeakSet();
+let pdfDoc=null, pdfPageCanvases={}, currentToolPage=null, selectedPdfUid=null, pdfZoom=1;
+let pdfLoadGeneration=0, pdfRenderGeneration=0, activePdfLoadingTask=null, renderTask=null, importGeneration=0;
+let currentPdfUrl='', pdfSource='', loadedPdfUrl='', pdfBridgeGeneration=0, activePdfBridgeController=null;
+const pendingPdfLoadingTasks=new Set(),pendingPdfRenderTasks=new Set();
+const indexState={regions:[],candidates:[],selecting:false,pickingOld:false,selection:null,drag:null,selected:null,generation:0,snapshot:null,busy:false,abort:null,undo:null,replacements:new Set(),textApprovals:new Map(),tinyScan:false};
+const pdfRasterCache=new Map(),pdfRasterPending=new Map(),pdfRasterTasks=new Set();
+let pdfRasterEpoch=0,pdfRasterQueue=Promise.resolve();
+const PDF_RASTER_MAX_PIXELS=24000000;
+function indexMessage(text){$('indexStatus').textContent=text;}
+function jsonMessage(text){$('jsonStatus').textContent=text;}
+function pdfToolInfo(){return pdfPageCanvases[currentToolPage];}
+function pdfToolCoordScale(){return (pdfToolInfo()?.scale || 150/72)/(150/72);}
+function pdfToolInputClean(){return inputBaseline!==null && $('jsonInput').value===inputBaseline;}
+function pdfToolHasDraft(){return !pdfToolInputClean();}
+function serializeBlock(item){const {_uid,...block}=item;if(inheritedPageItems.has(item))delete block.page;return clone(block);}
+function positionProblem(p){return !Array.isArray(p)||p.length<4||p.length%2||p.some(v=>!Number.isFinite(v)||v<0);}
+function indexFingerprint(){return JSON.stringify({root:_lastValidOriginalData,blocks:allItems.map(serializeBlock)});}
+function resortItems(){allItems.sort((a,b)=>a.page-b.page||a.index-b.index);for(const item of allItems)if(!item._uid)item._uid='block-'+(++uidSequence);}
+function captureAssociationTargets(){return allItems.map(item=>{const ai=item.attribute?.attach_info||{},index=Number(ai.attach_index??-1),page=Number(ai.attach_page??-1);return {item,index,page,target:index>=0?allItems.find(t=>t.page===page&&t.index===index):null};});}
+function restoreAssociationTargets(links){links.forEach(({item,target,index,page})=>{if(!allItems.includes(item)||(!target&&index<0))return;const ai=(item.attribute ||= {}).attach_info ||= {};if(target&&allItems.includes(target)){ai.attach_index=target.index;ai.attach_page=target.page;}else if(target||(index>=0&&allItems.some(t=>t.page===page&&t.index===index))){ai.attach_index=-1;ai.attach_page=-1;}else{ai.attach_index=index;ai.attach_page=page;}});}
+function preserveAssociationTargets(action,links=captureAssociationTargets()){action();restoreAssociationTargets(links);}
+function buildMergedData(){
+  if(!_lastValidOriginalData)throw new Error('尚未应用 JSON');
+  const root=clone(_lastValidOriginalData),wrapped=Object.hasOwn(root,'annotation_ocr_result'),data=wrapped?root.annotation_ocr_result:root;
+  const pages=new Map(data.contents.map(p=>[p.page,{...p,blocks:[]} ]));
+  allItems.forEach(item=>{if(!pages.has(item.page))pages.set(item.page,{page:item.page,blocks:[]});pages.get(item.page).blocks.push(serializeBlock(item));});
+  data.contents=[...pages.values()];return root;
+}
+function updateDataSummary(){
+  if(!_lastValidOriginalData){$('dataSummary').textContent='尚未应用数据。';return;}
+  const root=_lastValidOriginalData,data=Object.hasOwn(root,'annotation_ocr_result')?root.annotation_ocr_result:root;
+  $('dataSummary').textContent='已应用：'+data.contents.length+' 页 · '+allItems.length+' 个框 · 当前 page '+(currentToolPage??'—')+'：'+allItems.filter(i=>i.page===currentToolPage).length+' 框 · revision '+pdfToolRevision+(pdfToolInputClean()?' · 输入已同步':' · 输入有未应用草稿')+(root.ocr_data_id?' · ID '+root.ocr_data_id:'');
+}
+function syncJson(){const data=buildMergedData();_lastValidOriginalData=clone(data);$('jsonInput').value=JSON.stringify(data,null,2);inputBaseline=$('jsonInput').value;++pdfToolRevision;updateDataSummary();}
+function refreshStructureView(){resortItems();syncJson();updateIndexPreview();drawAllBoxes();}
+function validateAnnotationData(data){
+  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  if(!obj(data))throw new Error('根节点必须是对象，不能是 null 或数组');
+  const container=Object.hasOwn(data,'annotation_ocr_result')?data.annotation_ocr_result:data;
+  if(!obj(container)||!Array.isArray(container.contents))throw new Error('需要 contents 数组，可位于 annotation_ocr_result 对象内');
+  const pages=new Set(),keys=new Set();
+  for(const [pi,p] of container.contents.entries()){
+    if(!obj(p)||!Number.isInteger(p.page)||p.page<0||!Array.isArray(p.blocks))throw new Error('第 '+pi+' 页必须含非负整数 page 与 blocks 数组（可空）');
+    if(pages.has(p.page))throw new Error('page '+p.page+' 重复，无法安全保存页级字段');pages.add(p.page);
+    for(const [bi,b] of p.blocks.entries()){
+      const loc='page '+p.page+' / block '+bi;
+      if(!obj(b))throw new Error(loc+' 必须是对象');
+      if(b.page!==undefined&&b.page!==p.page)throw new Error(loc+' 的 page 必须与所在页一致');
+      if(!Number.isInteger(b.index)||b.index<0)throw new Error(loc+' 的 index 必须为非负整数');
+      if(positionProblem(b.position))throw new Error(loc+' 的 position 必须是至少两对非负有限数字');
+      if(b.text!==undefined&&typeof b.text!=='string')throw new Error(loc+' 的 text 必须为字符串');
+      if(b.attribute!==undefined&&!obj(b.attribute))throw new Error(loc+' 的 attribute 必须为对象');
+      if(b.attribute?.attach_info!==undefined&&!obj(b.attribute.attach_info))throw new Error(loc+' 的 attach_info 必须为对象');
+      for(const key of ['attach_page','attach_index']){const v=b.attribute?.attach_info?.[key];if(v!==undefined&&v!==null&&!Number.isInteger(v))throw new Error(loc+' 的 '+key+' 必须为整数或 null；负数空关联值原样保留');}
+      if(Object.hasOwn(b,'_uid'))throw new Error(loc+' 含保留字段 _uid，请使用原始业务 JSON');
+      const key=p.page+':'+b.index;if(keys.has(key))throw new Error(loc+' 的 index 重复，无法安全定位关联');keys.add(key);
+    }
+  }return data;
+}
+function parseInput(){return validateAnnotationData(JSON.parse($('jsonInput').value.replace(/^\uFEFF/,'')));}
+function confirmPending(action){return !(indexState.busy||indexState.candidates.length||indexState.regions.length)||confirm(action+'将清除区域和未写入候选，继续？');}
+function notePdfToolMutation(){++pdfToolRevision;if(indexState.snapshot||indexState.busy)invalidateIndexPreview();updateDataSummary();updateIndexPreview();}
+function applyJsonInput(){
+  try{const data=parseInput();if(!confirmPending('应用 JSON '))return;cancelPdfBridgeLoad();resetIndexTool();_lastValidOriginalData=clone(data);const body=Object.hasOwn(data,'annotation_ocr_result')?data.annotation_ocr_result:data;
+    allItems=body.contents.flatMap(p=>p.blocks.map(b=>{const item={...clone(b),page:p.page,_uid:'block-'+(++uidSequence)};if(!Object.hasOwn(b,'page'))inheritedPageItems.add(item);return item;}));inputBaseline=$('jsonInput').value;++pdfToolRevision;
+    updatePdfLink();
+    if(pdfSource==='bridge' && loadedPdfUrl!==currentPdfUrl){clearLoadedPdf();$('pdfScroll').textContent='JSON 的 PDF 地址已改变，请等待插件读取或加载对应本地 PDF。';}
+    updateDataSummary();updateIndexPreview();drawAllBoxes();jsonMessage('结构有效，JSON 已应用。未重编号或更改原框坐标；本地 PDF 优先，插件读取状态和下载链接见右侧。');
+    void loadPdfFromBridge(true);
+  }catch(e){jsonMessage('应用失败：'+e.message+'。输入草稿及已应用数据均未覆盖。');}
+}
+async function fillImportedInput(reader){
+  const generation=++importGeneration,before=$('jsonInput').value,revision=pdfToolRevision;
+  try{const text=(await reader()).replace(/^\uFEFF/,'');validateAnnotationData(JSON.parse(text));if(generation!==importGeneration||before!==$('jsonInput').value||revision!==pdfToolRevision){jsonMessage('读取期间数据已变化，请重新导入；未覆盖输入。');return;}
+    if(before.trim()&&before!==text&&!confirm('替换顶部输入内容？仅填输入，不应用到当前数据。'))return;
+    $('jsonInput').value=text;$('jsonPanel').open=true;notePdfToolMutation();jsonMessage('已读取，结构有效。点击「应用 JSON」才加载数据，已应用数据尚未改变。');
+  }catch(e){jsonMessage('读取失败：'+e.message+'。可在输入区手动粘贴，当前数据未改变。');}
+}
+function exportText(){parseInput();if(!pdfToolInputClean())throw new Error('输入是未应用草稿，请先应用有效 JSON；不会覆盖草稿');if(indexState.candidates.length||indexState.busy)throw new Error('存在未写入候选，请先确认写入，或清空候选后导出已应用数据');return JSON.stringify(buildMergedData(),null,2);}
+function downloadText(text,name){const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function copyText(text){
+  try{if(!navigator.clipboard?.writeText)throw new Error('无剪贴板 API');await navigator.clipboard.writeText(text);}
+  catch(e){const ta=document.createElement('textarea'),active=document.activeElement;ta.value=text;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(ta);try{ta.select();if(!document.execCommand('copy'))throw new Error('复制被浏览器拒绝，请在输入区手动复制');}finally{ta.remove();active?.focus({preventScroll:true});}}
+}
+function clearPdfRasterCache(){++pdfRasterEpoch;pdfRasterTasks.forEach(t=>t.cancel());pdfRasterTasks.clear();pdfRasterCache.clear();pdfRasterPending.clear();}
+async function getPdfRaster(page,dpi=150){
+  const doc=pdfDoc,generation=pdfLoadGeneration,epoch=pdfRasterEpoch;if(!doc)throw new Error('请先加载 PDF');
+  if(!Number.isInteger(page)||page<0||page>=doc.numPages)throw new Error('PDF page 无效');
+  if(!Number.isFinite(dpi)||dpi<36||dpi>600)throw new Error('dpi 必须为 36~600');
+  const key=page+':'+dpi;if(pdfRasterCache.has(key))return pdfRasterCache.get(key);if(pdfRasterPending.has(key))return pdfRasterPending.get(key);
+  const current=()=>doc===pdfDoc&&generation===pdfLoadGeneration&&epoch===pdfRasterEpoch,previous=pdfRasterQueue;
+  const promise=(async()=>{await previous.catch(()=>{});if(!current())throw new Error('栅格任务失效');pdfRasterCache.clear();const p=await doc.getPage(page+1);if(!current())throw new Error('栅格任务失效');
+    const viewport=p.getViewport({scale:dpi/72}),anno=p.getViewport({scale:150/72}),w=Math.ceil(viewport.width),h=Math.ceil(viewport.height);
+    if(w*h>PDF_RASTER_MAX_PIXELS)throw new Error('该页 150DPI 栅格超过 2400 万像素，请使用较小的 PDF 页面');
+    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const task=p.render({canvasContext:canvas.getContext('2d',{willReadFrequently:true}),viewport,background:'rgb(255,255,255)'});pdfRasterTasks.add(task);
+    try{await task.promise;}finally{pdfRasterTasks.delete(task);}if(!current())throw new Error('栅格任务失效');
+    const result={canvas,annoW:anno.width,annoH:anno.height,page,dpi,loadGeneration:generation,pixelToAnno:150/dpi};pdfRasterCache.clear();pdfRasterCache.set(key,result);return result;
+  })();pdfRasterQueue=promise.catch(()=>{});pdfRasterPending.set(key,promise);try{return await promise;}finally{if(pdfRasterPending.get(key)===promise)pdfRasterPending.delete(key);}
+}
+function cancelPdfRendering(){++pdfRenderGeneration;renderTask?.cancel();renderTask=null;}
+// Only adapt confirmed legacy, unembedded GB2312 fonts in an in-memory rendering copy.
+async function preparePdfForRendering(buffer){
+  const unchanged={data:buffer,fontNotice:''};
+  if(!window.PDFLib)return {...unchanged,fontNotice:'字体兼容库未加载；若旧中文 PDF 乱码，请检查网络并重新加载。'};
+  try{
+    const {PDFDocument,PDFDict,PDFArray,PDFStream,PDFName,PDFNumber,PDFString}=PDFLib;
+    const source=await PDFDocument.load(buffer,{updateMetadata:false}),context=source.context;
+    const key=name=>PDFName.of(name),lookup=(dict,name)=>context.lookup(dict.get(key(name)));
+    const named=(value,name)=>value instanceof PDFName&&value.decodeText()===name;
+    const fonts=[],visited=new Set();
+    function collect(value){
+      if(visited.has(value))return;visited.add(value);
+      if(value instanceof PDFDict){if(named(lookup(value,'Type'),'Font'))fonts.push(value);value.entries().forEach(([,child])=>collect(child));}
+      else if(value instanceof PDFArray)value.asArray().forEach(collect);
+      else if(value instanceof PDFStream)collect(value.dict);
+    }
+    context.enumerateIndirectObjects().forEach(([,value])=>collect(value));
+    const families={'宋体':'SimSun','黑体':'SimHei','楷体':'KaiTi','仿宋':'FangSong','仿宋体':'FangSong'},replacements=new Set();
+    for(const font of fonts){
+      if(!named(lookup(font,'Subtype'),'TrueType')||!named(lookup(font,'Encoding'),'WinAnsiEncoding')||font.has(key('ToUnicode')))continue;
+      const baseFont=lookup(font,'BaseFont'),descriptor=lookup(font,'FontDescriptor'),widths=lookup(font,'Widths');
+      if(!(baseFont instanceof PDFName)||!(descriptor instanceof PDFDict)||['FontFile','FontFile2','FontFile3'].some(k=>descriptor.has(key(k)))||!(widths instanceof PDFArray)||widths.size()!==256||lookup(font,'FirstChar')?.asNumber?.()!==0||lookup(font,'LastChar')?.asNumber?.()!==255||!widths.asArray().every(w=>w instanceof PDFNumber&&w.asNumber()===500))continue;
+      let name=baseFont.decodeText();
+      if(/^[\x00-\xff]+$/.test(name)){try{name=new TextDecoder('gb18030',{fatal:true}).decode(Uint8Array.from(name,ch=>ch.charCodeAt(0)));}catch(_){continue;}}
+      const family=families[name.replace(/_GB2312$/i,'')];if(!family)continue;
+      const cidDescriptor=descriptor.clone(context);cidDescriptor.set(key('Type'),key('FontDescriptor'));cidDescriptor.set(key('FontName'),key(family));
+      const cid=context.register(context.obj({Type:'Font',Subtype:'CIDFontType2',BaseFont:family,CIDSystemInfo:{Registry:PDFString.of('Adobe'),Ordering:PDFString.of('GB1'),Supplement:0},FontDescriptor:context.register(cidDescriptor),DW:1000,W:[1,95,500]}));
+      ['FirstChar','LastChar','Widths','FontDescriptor'].forEach(k=>font.delete(key(k)));
+      font.set(key('Subtype'),key('Type0'));font.set(key('BaseFont'),key(family));font.set(key('Encoding'),key('GB-EUC-H'));font.set(key('DescendantFonts'),context.obj([cid]));replacements.add(name+' → '+family);
+    }
+    if(!replacements.size)return unchanged;
+    return {data:await source.save({updateFieldAppearances:false}),fontNotice:'已启用旧式 GB2312 字体兼容：'+[...replacements].join('；')+'。字体外观可能不同，请核对原图。'};
+  }catch(e){console.warn('Legacy font adaptation unavailable',e);return {...unchanged,fontNotice:'字体兼容检测未完成，保留原始 PDF；若乱码请核对原文件。'};}
+}
+function pdfLoadMessage(text){$('pdfLoadStatus').textContent=text;}
+function normalizePdfUrl(value){
+  if(value===undefined||value===null||value==='')return '';
+  if(typeof value!=='string')throw new Error('agi_data_pdf_s3url 必须是 HTTP / HTTPS 地址字符串');
+  let parsed;try{parsed=new URL(value.trim());}catch(_){throw new Error('JSON 中的 PDF 地址格式无效');}
+  if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)throw new Error('PDF 地址仅支持不含用户名 / 密码的 HTTP / HTTPS 链接');
+  return parsed.href;
+}
+function updatePdfLink(){
+  currentPdfUrl='';const link=$('pdfDownload');link.hidden=true;link.removeAttribute('href');
+  const raw=_lastValidOriginalData?.agi_data_pdf_s3url;
+  $('pdfLinkUrl').textContent=typeof raw==='string'&&raw?raw:'JSON 未提供 agi_data_pdf_s3url；请使用本地 PDF。';
+  try{currentPdfUrl=normalizePdfUrl(raw);if(currentPdfUrl){link.href=currentPdfUrl;link.hidden=false;pdfLoadMessage('已找到 PDF 下载链接，准备尝试插件桥接；可随时选择本地 PDF。');}else pdfLoadMessage('JSON 没有 PDF 地址，请点击「本地加载 PDF」。');}
+  catch(e){pdfLoadMessage(e.message+'；JSON 仍可使用，请手动获取 PDF 后本地加载。');}
+  updatePdfBridgeControls();
+}
+function updatePdfBridgeControls(){const busy=Boolean(activePdfBridgeController);$('retryPdfBridge').disabled=!currentPdfUrl||busy;$('cancelPdfBridge').hidden=!busy;}
+function cancelPdfBridgeLoad(){++pdfBridgeGeneration;activePdfBridgeController?.abort();activePdfBridgeController=null;updatePdfBridgeControls();}
+function clearLoadedPdf(){
+  ++pdfLoadGeneration;cancelPdfRendering();clearPdfRasterCache();pendingPdfLoadingTasks.forEach(task=>task.destroy().catch(()=>{}));pendingPdfLoadingTasks.clear();pendingPdfRenderTasks.forEach(task=>task.cancel());pendingPdfRenderTasks.clear();pdfPageCanvases={};currentToolPage=null;selectedPdfUid=null;
+  const task=activePdfLoadingTask,doc=pdfDoc;activePdfLoadingTask=null;pdfDoc=null;pdfSource='';loadedPdfUrl='';
+  if(task)task.destroy().catch(()=>{});else doc?.destroy().catch(()=>{});
+  $('pdfName').textContent='';$('pdfPageInfo').textContent='';$('pdfPage').value=1;$('pdfPage').max=1;
+}
+function pdfBridgeRequestId(){return 'index_pdf_'+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2));}
+function isPdfBridgeMessage(event){return event.source===window&&event.origin===(location.protocol==='file:'?'null':location.origin);}
+function pdfBridgeTargetOrigin(){return location.protocol==='file:'?'*':location.origin;}
+function pdfBridgeAbortError(){return new DOMException('PDF 读取已取消','AbortError');}
+function probePdfBridge(signal){
+  return new Promise(resolve=>{
+    const requestId=pdfBridgeRequestId();let settled=false,timer;
+    const finish=ready=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener('message',handler);signal?.removeEventListener('abort',abort);resolve(ready);};
+    const abort=()=>finish(false);
+    function handler(event){if(isPdfBridgeMessage(event)&&event.data?.type==='AGI_BRIDGE_PDF_READY'&&event.data.requestId===requestId)finish(true);}
+    if(signal?.aborted){finish(false);return;}
+    window.addEventListener('message',handler);signal?.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>finish(false),1200);
+    try{window.postMessage({type:'AGI_BRIDGE_PDF_PING',requestId},pdfBridgeTargetOrigin());}catch(_){finish(false);}
+  });
+}
+function validatePdfBytes(buffer){
+  const header=new TextDecoder('latin1').decode(new Uint8Array(buffer,0,Math.min(buffer.byteLength,1024)));
+  if(!header.includes('%PDF-'))throw new Error('插件未返回 PDF 文件，可能是登录页或链接已过期，请打开下载链接核对');
+  return buffer;
+}
+function decodePluginPdfResponse(response){
+  if(!response?.ok)throw new Error(response?.error||'插件未返回 PDF 下载结果');
+  if(typeof response.dataUrl!=='string'||!/^data:[^,]*;base64,/i.test(response.dataUrl))throw new Error('插件返回的 PDF dataUrl 格式无效');
+  const encoded=response.dataUrl.slice(response.dataUrl.indexOf(',')+1);
+  if(encoded.length>Math.ceil(32*1024*1024/3)*4)throw new Error('插件返回 PDF 超过 32 MB，请下载后本地加载');
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return validatePdfBytes(bytes.buffer);
+}
+function fetchPdfViaChromeRuntime(url,signal){
+  return new Promise((resolve,reject)=>{
+    let settled=false,timer;const finish=(error,data)=>{if(settled)return;settled=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);if(error)reject(error);else resolve(data);};
+    const abort=()=>finish(pdfBridgeAbortError());if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>finish(new Error('插件读取 PDF 超时（65 秒）')),65000);
+    try{chrome.runtime.sendMessage({type:'FETCH_PDF_AS_DATAURL',url},response=>{const error=chrome.runtime.lastError;if(settled)return;if(error){finish(new Error(error.message));return;}try{finish(null,decodePluginPdfResponse(response));}catch(e){finish(e);}});}catch(e){finish(e);}
+  });
+}
+function fetchPdfViaPageBridge(url,signal,protocol){
+  return new Promise((resolve,reject)=>{
+    const requestId=pdfBridgeRequestId();let settled=false,acknowledged=false,timer;
+    const finish=(error,data)=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener('message',handler);signal?.removeEventListener('abort',abort);if(error)reject(error);else resolve(data);};
+    const abort=()=>finish(pdfBridgeAbortError());
+    function handler(event){
+      if(settled||!isPdfBridgeMessage(event)||event.data?.requestId!==requestId)return;const message=event.data;
+      if(protocol==='agi'&&message.type!=='AGI_BRIDGE_FETCH_PDF_RESPONSE')return;
+      if(protocol==='lite'&&message.source!=='agi-pdf-proxy')return;
+      if(protocol==='lite'&&message.ack===true){if(!acknowledged){acknowledged=true;clearTimeout(timer);timer=setTimeout(()=>finish(new Error('Lite 插件下载 PDF 超时（65 秒）')),65000);}return;}
+      try{finish(null,decodePluginPdfResponse(protocol==='agi'?message.response:message));}catch(e){finish(e);}
+    }
+    if(signal?.aborted){abort();return;}window.addEventListener('message',handler);signal?.addEventListener('abort',abort,{once:true});
+    timer=setTimeout(()=>finish(new Error(protocol==='agi'?'插件中转 PDF 超时（65 秒）':'未检测到 PDF 插件桥接；请检查插件是否向当前页面注入并刷新')),protocol==='agi'?65000:1200);
+    const request=protocol==='agi'?{type:'AGI_BRIDGE_FETCH_PDF',requestId,url}:{source:'agi-pdf-page',type:'FETCH_PDF',requestId,url};
+    try{window.postMessage(request,pdfBridgeTargetOrigin());}catch(e){finish(e);}
+  });
+}
+async function fetchPdfFromPlugin(url,signal){
+  if(signal.aborted)throw pdfBridgeAbortError();
+  if(location.protocol==='chrome-extension:'&&typeof chrome!=='undefined'&&chrome.runtime?.sendMessage)return fetchPdfViaChromeRuntime(url,signal);
+  const ready=await probePdfBridge(signal);if(signal.aborted)throw pdfBridgeAbortError();
+  return fetchPdfViaPageBridge(url,signal,ready?'agi':'lite');
+}
+async function loadPdfBuffer(buffer,name,source,url,generation,canCommit=()=>true,signal=null){
+  const isCurrent=()=>generation===pdfLoadGeneration&&!signal?.aborted&&canCommit();if(!isCurrent())return false;
+  const prepared=await preparePdfForRendering(buffer);if(!isCurrent())return false;
+  const task=pdfjsLib.getDocument({data:prepared.data,...PDFJS_LOAD_OPTS});pendingPdfLoadingTasks.add(task);
+  let stagedRender=null,committed=false;
+  const abort=()=>{stagedRender?.cancel();task.destroy().catch(()=>{});};signal?.addEventListener('abort',abort,{once:true});
+  try{
+    const doc=await task.promise;if(!isCurrent())return false;
+    // 首屏也在独立画布完成并校验后才提交；失败或取消时原 PDF、候选和 JSON 不变。
+    const view=await preparePdfPageView(doc,0,isCurrent,render=>{stagedRender=render;pendingPdfRenderTasks.add(render);});
+    if(!view||!isCurrent())return false;
+    const oldTask=activePdfLoadingTask,oldDoc=pdfDoc;if(source==='bridge')++pdfLoadGeneration;
+    cancelPdfRendering();clearPdfRasterCache();resetIndexTool();
+    activePdfLoadingTask=task;pdfDoc=doc;pdfSource=source;loadedPdfUrl=url;pdfPageCanvases={};currentToolPage=0;selectedPdfUid=null;committed=true;
+    if(oldTask&&oldTask!==task)oldTask.destroy().catch(()=>{});else if(oldDoc&&oldDoc!==doc)oldDoc.destroy().catch(()=>{});
+    $('pdfName').textContent=name;$('pdfPage').max=doc.numPages;$('pdfPage').value=1;
+    showPdfPageView(view,0,doc);if(prepared.fontNotice)indexMessage(prepared.fontNotice);updateDataSummary();updateIndexPreview();return true;
+  }finally{
+    signal?.removeEventListener('abort',abort);pendingPdfLoadingTasks.delete(task);if(stagedRender)pendingPdfRenderTasks.delete(stagedRender);
+    if(!committed)task.destroy().catch(()=>{});
+  }
+}
+async function loadPdfFromBridge(automatic=false){
+  const url=currentPdfUrl;if(!url)return;
+  if(!window.pdfjsLib){pdfLoadMessage('PDF.js 未加载，请检查 CDN 网络后刷新；可先点击下载链接保存 PDF。');return;}
+  if(automatic&&(pdfSource==='local'||(pdfDoc&&loadedPdfUrl===url))){pdfLoadMessage(pdfSource==='local'?'保留当前本地 PDF，不自动替换；请确认它与新 JSON 对应。需要时可手动尝试插件读取。':'当前 PDF 已对应此链接，无需重复读取。');return;}
+  if(!pdfToolInputClean()){pdfLoadMessage('输入含未应用草稿，请先应用 JSON；没有覆盖当前 PDF 或候选。');return;}
+  if(automatic&&(indexState.busy||indexState.candidates.length||indexState.regions.length||indexState.selecting||indexState.pickingOld)){pdfLoadMessage('已有索引操作，跳过自动读取；可在处理完候选后手动重试。');return;}
+  if(!automatic&&((pdfDoc&&!confirm('通过插件重新读取将替换当前 PDF，继续？'))||!confirmPending('插件读取 PDF ')))return;
+  cancelPdfBridgeLoad();if(!automatic)resetIndexTool();
+  const controller=new AbortController();activePdfBridgeController=controller;
+  const generation=pdfBridgeGeneration,load=pdfLoadGeneration,revision=pdfToolRevision,baseline=inputBaseline,page=currentToolPage,indexGeneration=indexState.generation;
+  const valid=()=>generation===pdfBridgeGeneration&&!controller.signal.aborted&&url===currentPdfUrl&&load===pdfLoadGeneration&&revision===pdfToolRevision&&baseline===inputBaseline&&pdfToolInputClean()&&page===currentToolPage&&indexGeneration===indexState.generation&&!indexState.busy&&!indexState.candidates.length&&!indexState.regions.length&&!indexState.selecting&&!indexState.pickingOld;
+  updatePdfBridgeControls();pdfLoadMessage('正在尝试插件桥接读取 PDF… 未安装插件会自动结束，可随时取消或选择本地 PDF。');
+  try{
+    const buffer=await fetchPdfFromPlugin(url,controller.signal);if(!valid()){if(generation===pdfBridgeGeneration)pdfLoadMessage('读取期间数据 / 页面或候选已改变，未替换 PDF；请处理完成后重试。');return;}
+    pdfLoadMessage('插件已返回 PDF，正在解析和渲染…');
+    const loaded=await loadPdfBuffer(buffer,'插件读取 PDF','bridge',url,load,valid,controller.signal);
+    if(generation===pdfBridgeGeneration)pdfLoadMessage(loaded?'已通过插件加载 PDF；索引分框与 text 分配规则不变。':'读取期间数据 / 页面或候选已改变，未替换 PDF；请处理完成后重试。');
+  }catch(e){if(generation===pdfBridgeGeneration&&!controller.signal.aborted)pdfLoadMessage('插件读取未成功：'+e.message+'\n请点击「下载 / 打开 PDF」，保存后用「本地加载 PDF」。JSON 与原有 PDF 保持不变。');}
+  finally{if(activePdfBridgeController===controller){activePdfBridgeController=null;updatePdfBridgeControls();}}
+}
+async function loadPdfFile(file){
+  if(!file)return;if(!window.pdfjsLib){jsonMessage('PDF.js 加载失败，请检查 CDN 网络后刷新页面。');return;}
+  if(!confirmPending('加载 PDF '))return;
+  cancelPdfBridgeLoad();clearLoadedPdf();resetIndexTool();const generation=pdfLoadGeneration;pdfSource='local';
+  $('pdfScroll').textContent='正在读取本地 PDF…';$('pdfName').textContent=file.name;pdfLoadMessage('正在读取本地 PDF；插件自动读取已停止。');
+  try{const buffer=await file.arrayBuffer();if(generation!==pdfLoadGeneration)return;const loaded=await loadPdfBuffer(buffer,file.name,'local','',generation);if(loaded)pdfLoadMessage('已加载本地 PDF，作为当前主要来源；不会被插件自动替换。');}
+  catch(e){if(generation===pdfLoadGeneration){pdfSource='';$('pdfScroll').textContent='PDF 加载失败：'+e.message;indexMessage('PDF 加载失败，请重新选择文件。');pdfLoadMessage('本地 PDF 加载失败：'+e.message+'。可重新选择文件，或点击下载链接。');}}
+}
+function capturePdfAnchor(){
+  const scroll=$('pdfScroll'),sheet=scroll.querySelector('.pdf-sheet');if(!sheet)return null;
+  return {page:currentToolPage,x:(scroll.scrollLeft+scroll.clientWidth/2-sheet.offsetLeft)/sheet.offsetWidth,y:(scroll.scrollTop+scroll.clientHeight/2-sheet.offsetTop)/sheet.offsetHeight};
+}
+async function preparePdfPageView(doc,page,isCurrent,onRender){
+  const p=await doc.getPage(page+1);if(!isCurrent())return null;
+  const base=p.getViewport({scale:1}),anno=p.getViewport({scale:150/72}),available=Math.max(180,$('pdfScroll').clientWidth-24);
+  let scale=available/base.width*pdfZoom;const maximum=Math.sqrt(PDF_RASTER_MAX_PIXELS/(base.width*base.height));scale=Math.min(scale,maximum,4096/Math.max(base.width,base.height));
+  const viewport=p.getViewport({scale}),canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+  const sheet=document.createElement('div');sheet.className='pdf-sheet';sheet.style.width=canvas.width+'px';sheet.style.height=canvas.height+'px';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='pdf-svg-'+page;svg.setAttribute('viewBox','0 0 '+canvas.width+' '+canvas.height);sheet.append(canvas,svg);
+  const task=p.render({canvasContext:canvas.getContext('2d'),viewport,background:'rgb(255,255,255)'});onRender(task);await task.promise;
+  return isCurrent()?{sheet,svg,canvas,scale,anno,maximum}:null;
+}
+function showPdfPageView(view,page,doc,anchor=null){
+  const {sheet,svg,canvas,scale,anno,maximum}=view;pdfPageCanvases={[page]:{canvas,scale,annoW:anno.width,annoH:anno.height}};
+  const scroll=$('pdfScroll');scroll.replaceChildren(sheet);bindIndexRegionSelection(svg);drawAllBoxes();
+  if(anchor&&anchor.page===page){scroll.scrollLeft=sheet.offsetLeft+anchor.x*sheet.offsetWidth-scroll.clientWidth/2;scroll.scrollTop=sheet.offsetTop+anchor.y*sheet.offsetHeight-scroll.clientHeight/2;}else{scroll.scrollLeft=0;scroll.scrollTop=0;}
+  $('pdfPageInfo').textContent=(page+1)+' / '+doc.numPages+' · page '+page+(scale===maximum?' · 预览尺寸已限幅':'');updateIndexPreview();
+}
+async function renderPdfPage(anchor=null){
+  if(!pdfDoc||currentToolPage===null)return false;cancelPdfRendering();const generation=pdfRenderGeneration,load=pdfLoadGeneration,doc=pdfDoc,page=currentToolPage;
+  const valid=()=>generation===pdfRenderGeneration&&load===pdfLoadGeneration&&doc===pdfDoc&&page===currentToolPage;let task=null;
+  try{const view=await preparePdfPageView(doc,page,valid,render=>{task=render;renderTask=render;});if(!view)return false;showPdfPageView(view,page,doc,anchor);return true;}
+  catch(e){if(e.name==='RenderingCancelledException'||!valid())return false;indexMessage('页面渲染失败：'+e.message);pdfLoadMessage('PDF 当前页渲染失败：'+e.message+'；可切页重试或下载后本地加载。');return false;}
+  finally{if(renderTask===task)renderTask=null;}
+}
+async function selectPdfToolPage(value){
+  if(!pdfDoc){indexMessage('请先加载 PDF');return;}const n=Number(value);if(!Number.isInteger(n)||n<1||n>pdfDoc.numPages){indexMessage('页码须为 1~'+pdfDoc.numPages);return;}
+  if(n-1===currentToolPage)return;if(!confirmPending('切页 ')){$('pdfPage').value=currentToolPage+1;return;}
+  ++pdfToolRevision;resetIndexTool();clearPdfRasterCache();cancelPdfRendering();pdfPageCanvases={};selectedPdfUid=null;currentToolPage=n-1;$('pdfPage').value=n;$('pdfScroll').textContent='正在渲染当前页…';updateDataSummary();updateIndexPreview();await renderPdfPage();
+}
+function setZoom(value){
+  const n=Number(value);if(!Number.isFinite(n)||n<25||n>300){indexMessage('缩放须为 25%~300%');$('zoomValue').value=Math.round(pdfZoom*100);return;}
+  if(indexState.drag||indexState.busy){indexMessage('请先结束圈选 / 检测，再调整缩放。');$('zoomValue').value=Math.round(pdfZoom*100);return;}
+  const anchor=capturePdfAnchor();pdfZoom=n/100;$('zoomValue').value=n;renderPdfPage(anchor);
+}
+function mouseToAnno(event,svg,scale){const rect=svg.getBoundingClientRect(),view=svg.viewBox.baseVal;return [(event.clientX-rect.left)*view.width/rect.width/scale,(event.clientY-rect.top)*view.height/rect.height/scale];}
+function highlightPdfBox(uid){const svg=$('pdf-svg-'+currentToolPage);const node=[...(svg?.querySelectorAll('.pdf-box')||[])].find(p=>p.dataset.uid===uid);node?.scrollIntoView({block:'center',inline:'center'});}
+function drawAllBoxes(){
+  const info=pdfToolInfo(),svg=$('pdf-svg-'+currentToolPage);if(!info||!svg)return;svg.replaceChildren();const ns='http://www.w3.org/2000/svg',scale=info.scale/(150/72);
+  const old=document.createElementNS(ns,'g');old.setAttribute('transform','scale('+scale+')');
+  allItems.filter(i=>i.page===currentToolPage&&!positionProblem(i.position)).forEach(item=>{const poly=document.createElementNS(ns,'polygon');poly.dataset.uid=item._uid;poly.setAttribute('points',item.position.reduce((a,v,i)=>{if(i%2===0)a.push(v+','+item.position[i+1]);return a;},[]).join(' '));poly.setAttribute('class','pdf-box'+(selectedPdfUid===item._uid?' active':''));const title=document.createElementNS(ns,'title');title.textContent='index '+item.index+' · '+(item.text??'');poly.append(title);old.append(poly);});svg.append(old);
+  const group=document.createElementNS(ns,'g');group.dataset.indexCoordinates='1';group.setAttribute('transform','scale('+scale+')');svg.append(group);renderIndexOverlay(group);
+}
+function cancelIndexDrag(){indexState.drag?.abort();indexState.drag=null;indexState.selection=null;}
+function invalidateIndexPreview(){++indexState.generation;indexState.abort?.abort();indexState.abort=null;indexState.busy=false;indexState.candidates=[];indexState.snapshot=null;indexState.selected=null;indexState.replacements.clear();indexState.textApprovals.clear();updateIndexPreview();drawAllBoxes();}
+function resetIndexTool(){cancelIndexDrag();indexState.selecting=false;indexState.pickingOld=false;indexState.regions=[];indexState.undo=null;indexState.tinyScan=false;$('indexReplace').checked=true;$('pdfPanel').classList.remove('index-selecting','index-picking-old');invalidateIndexPreview();}
+function indexCanChooseRegion(){if(indexState.busy){indexMessage('正在检测，请等待');return false;}if(!pdfDoc||!pdfToolInfo()){indexMessage('请先加载 PDF，等待当前页渲染');return false;}if(!pdfToolInputClean()){indexMessage('请先应用输入 JSON，再选择区域');return false;}return true;}
+function startIndexOldPicking(){if(!indexCanChooseRegion())return;cancelIndexDrag();indexState.selecting=false;indexState.pickingOld=!indexState.pickingOld;$('pdfPanel').classList.remove('index-selecting');$('pdfPanel').classList.toggle('index-picking-old',indexState.pickingOld);updateIndexPreview();indexMessage(indexState.pickingOld?'点击旧栏框内部，可连续选多栏。':'已结束点选。');}
+function indexIntersection(a,b){return Math.max(0,Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1))*Math.max(0,Math.min(a.y2,b.y2)-Math.max(a.y1,b.y1));}
+function indexItemBox(item){const p=item.position;if(positionProblem(p))return null;const x=p.filter((_,i)=>i%2===0),y=p.filter((_,i)=>i%2===1);return {x1:Math.min(...x),x2:Math.max(...x),y1:Math.min(...y),y2:Math.max(...y)};}
+function indexContained(box,r){return box&&box.x1>=r.x1&&box.y1>=r.y1&&box.x2<=r.x2&&box.y2<=r.y2;}
+function addIndexOldFrame(item){const box=indexItemBox(item);if(!box||item.page!==currentToolPage||indexState.regions.some(r=>r.sourceUid===item._uid))return false;
+  const r={x1:Math.max(0,Math.floor(box.x1)),y1:Math.max(0,Math.floor(box.y1)),x2:Math.min(Math.floor(pdfToolInfo().annoW),Math.ceil(box.x2)),y2:Math.min(Math.floor(pdfToolInfo().annoH),Math.ceil(box.y2)),sourceUid:item._uid,sourceIndex:item.index};
+  if(r.x2-r.x1<8||r.y2-r.y1<8){indexMessage('旧 index '+item.index+' 范围太小或不在原图内');return false;}if(indexState.regions.some(a=>indexIntersection(a,r)>0)){indexMessage('旧框与已选区域重叠，未添加');return false;}indexState.regions.push(r);return true;
+}
+function addCheckedIndexOldFrames(){if(!indexCanChooseRegion())return;const chosen=[...$('indexOldFrames').querySelectorAll('input:checked:not(:disabled)')];let n=0;for(const input of chosen){const item=allItems.find(i=>i._uid===input.value);if(item&&addIndexOldFrame(item))n++;}if(n){invalidateIndexPreview();indexMessage('已添加 '+n+' 个旧栏框，请检测所有栏。');}else if(!chosen.length)indexMessage('请勾选旧栏框');}
+function updateIndexOldFrames(){const list=$('indexOldFrames'),checked=new Set([...list.querySelectorAll('input:checked')].map(i=>i.value));list.replaceChildren();const items=allItems.filter(i=>i.page===currentToolPage&&indexItemBox(i));if(!items.length){list.textContent='本页没有旧框，可直接圈选区域。';return;}items.forEach(item=>{const b=indexItemBox(item),used=indexState.regions.some(r=>r.sourceUid===item._uid),label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');input.type='checkbox';input.value=item._uid;input.checked=used||checked.has(item._uid);input.disabled=used||indexState.busy;span.textContent='index '+item.index+' · '+(item.attribute?.type||'未设 type')+' · '+Math.round(b.x2-b.x1)+'×'+Math.round(b.y2-b.y1)+' px';label.classList.toggle('is-selected',selectedPdfUid===item._uid);label.append(input,span);list.append(label);});}
+function startIndexRegion(){if(!indexCanChooseRegion())return;indexState.pickingOld=false;$('pdfPanel').classList.remove('index-picking-old');indexState.selecting=!indexState.selecting;cancelIndexDrag();$('pdfPanel').classList.toggle('index-selecting',indexState.selecting);updateIndexPreview();indexMessage(indexState.selecting?'按住左键拖出一栏正文区域，完成后可继续圈下一栏。':'已退出圈选。');}
+function clearIndexRegions(){cancelIndexDrag();indexState.selecting=false;indexState.pickingOld=false;indexState.regions=[];$('pdfPanel').classList.remove('index-selecting','index-picking-old');invalidateIndexPreview();indexMessage('区域与候选已清除，JSON 未改变。');}
+function bindIndexRegionSelection(svg){
+  if(svg.dataset.indexBound)return;svg.dataset.indexBound='1';const dp=Number(svg.id.replace('pdf-svg-','')),toAnno=e=>mouseToAnno(e,svg,pdfPageCanvases[dp].scale/(150/72));
+  svg.addEventListener('click',event=>{if(dp!==currentToolPage||indexState.selecting||indexState.busy)return;
+    if(!indexState.pickingOld){const poly=event.target.closest?.('polygon.pdf-box'),item=allItems.find(i=>i._uid===poly?.dataset.uid);if(item){event.preventDefault();event.stopImmediatePropagation();selectIndexWrittenItem(item);}return;}
+    event.preventDefault();event.stopImmediatePropagation();const poly=event.target.closest?.('polygon.pdf-box'),point=toAnno(event);
+    const hit=poly||[...svg.querySelectorAll('polygon.pdf-box')].reverse().find(node=>node.isPointInFill(new DOMPoint(point[0],point[1]))),item=allItems.find(i=>i._uid===hit?.dataset.uid);
+    if(!item){indexMessage('请点击旧栏框内部，或在左侧勾选旧框。');return;}if(addIndexOldFrame(item)){invalidateIndexPreview();indexMessage('已添加旧 index '+item.index+'，可继续选下一栏。');}
+  },{capture:true});
+  svg.addEventListener('pointerdown',event=>{if(dp!==currentToolPage||!indexState.selecting||event.button!==0||event.isPrimary===false||!indexCanChooseRegion())return;event.preventDefault();event.stopImmediatePropagation();cancelIndexDrag();
+    const controller=new AbortController();indexState.drag=controller;const point=e=>toAnno(e).map((v,i)=>Math.round(Math.max(0,Math.min(Math.floor(i?pdfToolInfo().annoH:pdfToolInfo().annoW),v)))),origin=point(event),pointer=event.pointerId;
+    const move=e=>{if(e.pointerId!==pointer)return;const p=point(e);indexState.selection={x1:Math.min(origin[0],p[0]),y1:Math.min(origin[1],p[1]),x2:Math.max(origin[0],p[0]),y2:Math.max(origin[1],p[1])};drawAllBoxes();};
+    document.addEventListener('pointermove',move,{signal:controller.signal});document.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;move(e);const r=indexState.selection;cancelIndexDrag();indexState.selecting=false;$('pdfPanel').classList.remove('index-selecting');
+      if(r&&r.x2-r.x1>=8&&r.y2-r.y1>=8){if(indexState.regions.some(a=>indexIntersection(a,r)>0))indexMessage('区域不能重叠，请每栏分别圈选。');else{indexState.regions.push(r);invalidateIndexPreview();indexMessage('已圈选一栏，可继续圈下一栏或检测。');}}else indexMessage('区域太小，未添加。');updateIndexPreview();drawAllBoxes();
+    },{signal:controller.signal});document.addEventListener('pointercancel',()=>{cancelIndexDrag();drawAllBoxes();},{signal:controller.signal});
+  },{capture:true});
+}
+function indexRemovalSet(){const replace=$('indexReplace').checked,overlaps=new Set(replace?indexState.candidates.filter(c=>c.enabled).flatMap(c=>indexConflicts(c,[])):[]);return allItems.filter(i=>i.page===currentToolPage&&(indexState.replacements.has(i._uid)||(replace&&(overlaps.has(i)||indexState.regions.some(r=>r.sourceUid===i._uid||indexContained(indexItemBox(i),r))))));}
+function indexConflicts(candidate,removed=indexRemovalSet()){const box=candidate.box,area=(box.x2-box.x1)*(box.y2-box.y1);return allItems.filter(item=>{if(item.page!==currentToolPage||removed.includes(item))return false;const old=indexItemBox(item);if(!old)return false;const smaller=Math.min(area,(old.x2-old.x1)*(old.y2-old.y1));return smaller>0&&indexIntersection(box,old)/smaller>.35;});}
+function indexBlockingItems(){const removed=indexRemovalSet();return [...new Set(indexState.candidates.filter(c=>c.enabled).flatMap(c=>indexConflicts(c,removed)))];}
+function replaceIndexConflicts(){if(indexState.busy||!indexState.snapshot)return;const items=indexBlockingItems();if(!items.length||!confirm('将重叠旧 index '+items.map(i=>i.index).join(', ')+' 加入待替换名单？现在不删除。'))return;items.forEach(i=>indexState.replacements.add(i._uid));updateIndexPreview();drawAllBoxes();}
+function readIndexOptions(){const integer=(id,min,max,optional=false)=>{const input=$(id);if(optional&&!input.value&&!input.validity.badInput)return null;const n=Number(input.value);if(!input.value||input.validity.badInput||!Number.isInteger(n)||n<min||n>max)throw new Error(input.parentElement.textContent.trim()+' 必须为 '+min+'~'+max+' 的整数');return n;};return {threshold:integer('indexThreshold',20,240),gap:integer('indexGap',0,20),ink:integer('indexInk',1,100),padding:integer('indexPadding',0,20),bottomPadding:integer('indexBottomPadding',0,30),topPadding:integer('indexTopPadding',0,30),indent:integer('indexIndent',1,100,true),merge:$('indexMerge').value,fragments:$('indexFragments').checked,tinyWidth:integer('indexTinyWidth',1,500,true),tinyHeight:integer('indexTinyHeight',1,500,true),tinyArea:integer('indexTinyArea',1,250000,true)};}
+function indexMedian(values){const a=values.slice().sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:0;}
+function indexCandidate(lines,region,column,padding,note='',bottomPadding=3,topPadding=3){
+  const start=Math.min(...lines.map(l=>l.y1)),end=Math.max(...lines.map(l=>l.y2)),first=lines.reduce((a,b)=>a.y1<b.y1?a:b),last=lines.reduce((a,b)=>a.y2>b.y2?a:b);
+  const topLimit=Math.max(0,first.prevY===undefined?0:Math.min(start,first.prevY+1)),bottomLimit=Math.min(pdfToolInfo()?.annoH||region.y2,last.nextY===undefined?Infinity:Math.max(end,last.nextY-1));
+  const box={x1:Math.max(region.x1,Math.min(...lines.map(l=>l.x1))-padding),y1:Math.max(topLimit,start-padding-topPadding),x2:Math.min(region.x2,Math.max(...lines.map(l=>l.x2))+padding),y2:Math.min(bottomLimit,end+padding+bottomPadding)};
+  return {lines,box,column,region,padding,bottomPadding,topPadding,enabled:true,note};
+}
+function updateIndexPadding(){try{const o=readIndexOptions();indexState.candidates=indexState.candidates.map(c=>{const updated=indexCandidate(c.lines,c.region,c.column,o.padding,c.note,o.bottomPadding,o.topPadding);updated.enabled=c.enabled;if(Object.hasOwn(c,'textDraft'))updated.textDraft=c.textDraft;if(indexState.selected===c)indexState.selected=updated;return updated;});updateIndexPreview();drawAllBoxes();indexMessage('外扩与上下留白已更新，无需重新检测。');}catch(e){$('indexApply').disabled=true;indexMessage(e.message);}}
+// 与源算法一致：小框不等于噪点，按更近且实际墨迹对齐的主行归并，歧义保留。
+function mergeIndexLineFragments(lines,supports){
+  if(!lines.length)return [];const heights=lines.map(l=>l.y2-l.y1).sort((a,b)=>a-b),typicalHeight=indexMedian(heights.slice(Math.floor(heights.length/2))),mainInk=indexMedian(lines.filter(l=>l.y2-l.y1>=typicalHeight*.7).map(l=>l.ink));
+  const small=lines.map(l=>l.y2-l.y1<=Math.max(1,Math.floor(typicalHeight*.6))&&l.ink<=mainInk*.35),isMain=i=>!small[i]&&lines[i].y2-lines[i].y1>=typicalHeight*.7;
+  const before=[],after=[],groups=new Map();let nearest=null;for(let i=0;i<lines.length;i++){before[i]=nearest;if(isMain(i)){nearest=i;groups.set(i,{parts:[lines[i]],extraInk:0});}}nearest=null;for(let i=lines.length-1;i>=0;i--){after[i]=nearest;if(isMain(i))nearest=i;}
+  const assigned=new Set();for(let i=0;i<lines.length;i++){
+    if(!small[i])continue;const fragment=lines[i],h=fragment.y2-fragment.y1,distance=j=>j<i?fragment.y1-lines[j].y2:lines[j].y1-fragment.y2,neighbours=[before[i],after[i]].filter(j=>j!==null).sort((a,b)=>distance(a)-distance(b)),j=neighbours[0];
+    if(j===undefined||(neighbours.length>1&&distance(j)>=distance(neighbours[1])))continue;
+    const main=lines[j],group=groups.get(j),mh=main.y2-main.y1,gap=distance(j),upper=j>i,extent=upper?main.y1-fragment.y1:fragment.y2-main.y2,overlap=Math.max(0,Math.min(fragment.x2,main.x2)-Math.max(fragment.x1,main.x1));
+    if(h>Math.max(1,Math.floor(mh*.6))||gap<0||gap>Math.max(2,Math.round(mh*(upper ? .5 : .3)))||extent>Math.max(3,Math.ceil(mh*.8))||fragment.ink+group.extraInk>main.ink*.35||fragment.ink/h>(main.ink/mh)*.55||overlap/(fragment.x2-fragment.x1)<.8||!supports(main,fragment))continue;
+    group.parts.push(fragment);group.extraInk+=fragment.ink;assigned.add(i);
+  }
+  const result=[];lines.forEach((line,i)=>{if(assigned.has(i))return;const parts=groups.get(i)?.parts;if(parts?.length>1){parts.sort((a,b)=>a.y1-b.y1);result.push({...line,x1:Math.min(...parts.map(p=>p.x1)),x2:Math.max(...parts.map(p=>p.x2)),y1:parts[0].y1,y2:Math.max(...parts.map(p=>p.y2)),ink:parts.reduce((n,p)=>n+p.ink,0),parts:parts.map(p=>({...p})),smallFragment:false});}else result.push({...line,smallFragment:small[i]});});return result.sort((a,b)=>a.y1-b.y1);
+}
+function indexFragmentHint(c){const n=c.lines.reduce((a,l)=>a+(l.parts?l.parts.length-1:0),0);return (n?'；已并回 '+n+' 处疑似字母点 / 尾部，可拆碎片核对':'')+(c.lines.some(l=>l.smallFragment)?'；极小墨迹未能安全归并，不自动删除':'');}
+function detectIndexLines(pixels,region,options){
+  const width=region.x2-region.x1,height=region.y2-region.y1,counts=new Uint32Array(height),left=new Int32Array(height).fill(width),right=new Int32Array(height).fill(-1);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=(y*width+x)*4,alpha=pixels[p+3]/255,gray=alpha*(pixels[p]*.299+pixels[p+1]*.587+pixels[p+2]*.114)+(1-alpha)*255;if(gray<options.threshold){counts[y]++;left[y]=Math.min(left[y],x);right[y]=Math.max(right[y],x);}}
+  const bands=[];for(let y=0;y<height;y++){if(counts[y]<options.ink)continue;let end=y+1;while(end<height&&counts[end]>=options.ink)end++;const last=bands[bands.length-1];if(last&&y-last.end<=options.gap)last.end=end;else bands.push({start:y,end});y=end-1;}
+  bands.forEach((band,i)=>{const limit=Math.min(height,bands[i+1]?.start??height,band.end+4);while(band.end<limit&&counts[band.end]>0)band.end++;});
+  const bandLine=band=>{let x1=width,x2=-1,total=0;for(let y=band.start;y<band.end;y++){x1=Math.min(x1,left[y]);x2=Math.max(x2,right[y]);total+=counts[y];}return {x1:region.x1+x1,x2:region.x1+x2+1,y1:region.y1+band.start,y2:region.y1+band.end,ink:total};};
+  let lines=bands.map(bandLine).filter(l=>l.ink>0);if(options.fragments!==false&&lines.length){
+    const heights=lines.map(l=>l.y2-l.y1).sort((a,b)=>a-b),typicalHeight=indexMedian(heights.slice(Math.floor(heights.length/2))),covered=new Uint8Array(height);bands.forEach(b=>covered.fill(1,b.start,b.end));let previous=-1,next=0;
+    for(let y=0;y<height;y++){if(covered[y]||!counts[y])continue;const start=y;while(y<height&&!covered[y]&&counts[y]>0)y++;const end=y;while(next<bands.length&&bands[next].end<=start){previous=next;next++;}const nearAbove=previous>=0&&start-bands[previous].end<=Math.max(2,Math.round(typicalHeight*.3)),nearBelow=next<bands.length&&bands[next].start-end<=Math.max(2,Math.round(typicalHeight*.5));if(nearAbove||nearBelow)lines.push(bandLine({start,end}));y--;}
+    lines.sort((a,b)=>a.y1-b.y1);const isInk=(x,y)=>{const p=((y-region.y1)*width+x-region.x1)*4,alpha=pixels[p+3]/255;return alpha*(pixels[p]*.299+pixels[p+1]*.587+pixels[p+2]*.114)+(1-alpha)*255<options.threshold;},cache=new WeakMap();
+    const supports=(main,fragment)=>{let columns=cache.get(main);if(!columns){columns=new Uint8Array(width);for(let y=main.y1;y<main.y2;y++)for(let x=main.x1;x<main.x2;x++)if(isInk(x,y))columns[x-region.x1]=1;cache.set(main,columns);}let aligned=0,total=0;for(let y=fragment.y1;y<fragment.y2;y++)for(let x=fragment.x1;x<fragment.x2;x++){if(!isInk(x,y))continue;total++;const col=x-region.x1;if(columns[col]||columns[col-1]||columns[col+1])aligned++;}return total>0&&aligned/total>=.7;};lines=mergeIndexLineFragments(lines,supports);
+  }else lines=lines.filter(l=>l.x2-l.x1>=2&&l.y2-l.y1>=2&&l.ink>=options.ink*2);
+  lines.forEach((line,i)=>{if(lines[i-1])line.prevY=lines[i-1].y2;if(lines[i+1])line.nextY=lines[i+1].y1;});return lines;
+}
+function groupIndexLines(lines,region,column,options){
+  if(!lines.length)return [];const medianHeight=indexMedian(lines.map(l=>l.y2-l.y1)),pitch=indexMedian(lines.slice(1).map((l,i)=>l.y1-lines[i].y1))||medianHeight*1.5,base=Math.min(...lines.map(l=>l.x1)),right=Math.max(...lines.map(l=>l.x2)),indent=options.indent??Math.max(2,Math.round(medianHeight*.6)),result=[];
+  for(const line of lines){const last=result[result.length-1],previous=last?.lines[last.lines.length-1],initial=last?.lines[0],continuation=options.merge==='indent'&&last&&!line.smallFragment&&!previous.smallFragment&&line.y1-previous.y1<=pitch*1.45&&line.x1-initial.x1>=indent&&initial.x1-base<indent&&previous.x2>=right-Math.max(medianHeight*2,(right-base)*.08);
+    if(continuation)result[result.length-1]=indexCandidate([...last.lines,line],region,column,options.padding,'推测续行合并，必须核对',options.bottomPadding,options.topPadding);else result.push(indexCandidate([line],region,column,options.padding,line.x1-base>=indent?'缩进行：可能是子项或续行，请核对':'',options.bottomPadding,options.topPadding));
+  }return result;
+}
+async function detectIndexRegions(){
+  if(!indexCanChooseRegion())return;if(!indexState.regions.length){indexMessage('请先圈选或点选正文栏');return;}let options;try{options=readIndexOptions();}catch(e){indexMessage(e.message);return;}
+  cancelIndexDrag();indexState.selecting=false;indexState.pickingOld=false;$('pdfPanel').classList.remove('index-selecting','index-picking-old');invalidateIndexPreview();
+  const generation=indexState.generation,loadGeneration=pdfLoadGeneration,page=currentToolPage,baseline=inputBaseline,revision=pdfToolRevision,fingerprint=indexFingerprint(),regions=indexState.regions.slice().sort((a,b)=>a.x1-b.x1||a.y1-b.y1),controller=new AbortController();indexState.abort=controller;indexState.busy=true;updateIndexPreview();indexMessage('正在按 150DPI 深色像素检测文字行…');
+  try{const raster=await getPdfRaster(page,150);if(controller.signal.aborted||generation!==indexState.generation||loadGeneration!==pdfLoadGeneration)return;const ctx=raster.canvas.getContext('2d',{willReadFrequently:true}),candidates=[];let lineCount=0,fragmentCount=0,smallColumns=0;
+    for(let i=0;i<regions.length;i++){if(generation!==indexState.generation||loadGeneration!==pdfLoadGeneration||controller.signal.aborted)return;const r=regions[i],w=r.x2-r.x1,h=r.y2-r.y1;if(w*h>16000000)throw new Error('单栏超过 1600 万像素，请分段圈选');if(w<=0||h<=0||!Number.isInteger(w)||!Number.isInteger(h)||r.x1<0||r.y1<0||r.x2>raster.canvas.width||r.y2>raster.canvas.height)throw new Error('区域尺寸无效，请重新圈选');
+      const lines=detectIndexLines(ctx.getImageData(r.x1,r.y1,w,h).data,r,options);candidates.push(...groupIndexLines(lines,r,i,options));lineCount+=lines.length;fragmentCount+=lines.reduce((n,l)=>n+(l.parts?l.parts.length-1:0),0);if(lines.length&&indexMedian(lines.map(l=>l.y2-l.y1))<5)smallColumns++;if(candidates.length>2000)throw new Error('超过 2000 项，请缩小范围或调整阈值');await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    if(generation!==indexState.generation||loadGeneration!==pdfLoadGeneration||page!==currentToolPage||baseline!==$('jsonInput').value||revision!==pdfToolRevision)return;if(fingerprint!==indexFingerprint())throw new Error('数据已变化，请重新检测');
+    indexState.candidates=candidates;indexState.snapshot={fingerprint,page,loadGeneration,baseline,revision};indexMessage('检测 '+regions.length+' 栏 / '+lineCount+' 行 → '+candidates.length+' 个候选。请核对文本及边界。'+(fragmentCount?'\n已归并 '+fragmentCount+' 处字母点 / 尾部，可拆碎片核对。':'')+(smallColumns?'\n有 '+smallColumns+' 栏行高不足 5px，请核对清晰度。':'')+(!candidates.length?'\n未检出文字，请检查范围及阈值。':''));
+  }catch(e){if(generation===indexState.generation)indexMessage('检测失败：'+e.message);}finally{if(generation===indexState.generation){indexState.busy=false;indexState.abort=null;updateIndexPreview();drawAllBoxes();}}
+}
+function indexTypicalHeight(heights){const a=heights.filter(h=>h>0).sort((a,b)=>a-b);return indexMedian(a.slice(Math.floor(a.length/2)))||12;}
+function indexTinyLimits(h,o){return {width:o.tinyWidth??Math.max(2,Math.round(h)),height:o.tinyHeight??Math.max(2,Math.round(h*.55)),area:o.tinyArea??Math.max(4,Math.round(h*h*.6))};}
+function indexTinyReason(b,l){const w=b.x2-b.x1,h=b.y2-b.y1,reasons=[];if(w<=0||h<=0)return '宽高无效';if(w<=l.width&&h<=l.height)reasons.push('宽高偏小');else if(h<=l.height)reasons.push('高度偏小，可能是字母点 / 尾部');if(w*h<=l.area)reasons.push('面积偏小');return reasons.join('、');}
+function indexTinyCandidates(o){const heights=new Map(),result=new Map();indexState.candidates.forEach(c=>{if(!heights.has(c.column))heights.set(c.column,[]);c.lines.forEach(l=>heights.get(c.column).push(l.y2-l.y1));});const limits=new Map([...heights].map(([k,v])=>[k,indexTinyLimits(indexTypicalHeight(v),o)]));indexState.candidates.forEach(c=>{const raw={x1:Math.min(...c.lines.map(l=>l.x1)),x2:Math.max(...c.lines.map(l=>l.x2)),y1:Math.min(...c.lines.map(l=>l.y1)),y2:Math.max(...c.lines.map(l=>l.y2))},l=limits.get(c.column),reason=indexTinyReason(c.box,l)||indexTinyReason(raw,l)||(c.lines.some(l=>l.smallFragment)?'孤立极小墨迹':'');if(reason)result.set(c,reason+'（框 '+(c.box.x2-c.box.x1)+'×'+(c.box.y2-c.box.y1)+' px）');});return result;}
+function indexTinyPageItems(o){const items=allItems.filter(i=>i.page===currentToolPage&&indexItemBox(i)),limits=indexTinyLimits(indexTypicalHeight(items.map(i=>{const b=indexItemBox(i);return b.y2-b.y1;})),o);return items.map(item=>({item,box:indexItemBox(item)})).map(hit=>({...hit,reason:indexTinyReason(hit.box,limits)})).filter(hit=>hit.reason);}
+function locateNextTinyCandidate(){try{const tiny=indexTinyCandidates(readIndexOptions()),start=indexState.candidates.indexOf(indexState.selected);for(let step=1;step<=indexState.candidates.length;step++){const c=indexState.candidates[(start+step)%indexState.candidates.length];if(tiny.has(c)){selectIndexCandidate(c,true);return;}}}catch(e){indexMessage(e.message);}}
+function selectIndexCandidate(c,locateImage=false){if(!indexState.candidates.includes(c))return;indexState.selected=c;selectedPdfUid=null;updateIndexPreview();drawAllBoxes();const i=indexState.candidates.indexOf(c);$('index-text-card-'+i)?.scrollIntoView({block:'nearest'});if(locateImage)$('pdf-svg-'+currentToolPage)?.querySelector('[data-candidate-index="'+i+'"]')?.scrollIntoView({block:'center',inline:'center'});}
+function selectIndexWrittenItem(item,locateImage=false){indexState.selected=null;selectedPdfUid=item._uid;updateIndexPreview();drawAllBoxes();if(locateImage)highlightPdfBox(item._uid);[...$('indexOldFrames').querySelectorAll('input')].find(i=>i.value===item._uid)?.closest('label')?.scrollIntoView({block:'nearest'});}
+function updateIndexSelectionLabel(group){const c=indexState.selected,i=indexState.candidates.indexOf(c);if(i<0)return;const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('class','index-selected-label');text.setAttribute('x',c.box.x1);text.setAttribute('y',Math.max(10,c.box.y1-3));text.setAttribute('font-size',Math.max(8,13/(pdfToolCoordScale()||1)));text.textContent='第 '+(c.column+1)+' 栏 · 候选 '+(i+1);group.append(text);}
+function renderIndexOverlay(group){
+  const ns='http://www.w3.org/2000/svg';let tiny=new Map();try{const o=readIndexOptions();tiny=indexTinyCandidates(o);if(indexState.tinyScan){const uids=new Set(indexTinyPageItems(o).map(h=>h.item._uid));group.ownerSVGElement.querySelectorAll('.pdf-box').forEach(p=>p.classList.toggle('is-tiny',uids.has(p.dataset.uid)));}}catch(e){/* 参数提示由左侧显示。 */}
+  const regionRect=(b,label,color)=>{const rect=document.createElementNS(ns,'rect');for(const [k,v]of Object.entries({x:b.x1,y:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,fill:'none',stroke:color,'stroke-width':1,'vector-effect':'non-scaling-stroke','stroke-dasharray':'3 3','pointer-events':'none'}))rect.setAttribute(k,v);group.append(rect);if(label){const t=document.createElementNS(ns,'text');t.setAttribute('x',b.x1);t.setAttribute('y',b.y1);t.setAttribute('fill',color);t.setAttribute('font-size',Math.max(8,11/pdfToolCoordScale()));t.setAttribute('pointer-events','none');t.textContent=label;group.append(t);}};
+  indexState.regions.forEach((r,i)=>regionRect(r,'区域 '+(i+1),'#0891b2'));if(indexState.selection)regionRect(indexState.selection,'','#f59e0b');
+  indexState.candidates.forEach((c,i)=>{const rect=document.createElementNS(ns,'rect'),b=c.box;rect.dataset.candidateIndex=String(i);for(const[k,v]of Object.entries({x:b.x1,y:b.y1,width:b.x2-b.x1,height:b.y2-b.y1}))rect.setAttribute(k,v);rect.setAttribute('class','index-preview-box'+(tiny.has(c)?' is-tiny':'')+(!c.enabled?' is-off':'')+(indexState.selected===c?' is-selected':''));const title=document.createElementNS(ns,'title');title.textContent='候选 '+(i+1)+'（点击定位 / 双击排除或恢复）'+indexFragmentHint(c);rect.append(title);rect.addEventListener('click',e=>{e.stopPropagation();selectIndexCandidate(c);});rect.addEventListener('dblclick',e=>{e.stopPropagation();c.enabled=!c.enabled;updateIndexPreview();drawAllBoxes();});group.append(rect);});updateIndexSelectionLabel(group);
+}
+function indexPreviewSources(){return [...new Set([...indexRemovalSet(),...indexState.candidates.flatMap(c=>indexConflicts(c,[]))])];}
+function buildIndexTextPlan(requested=indexPreviewSources()){
+  const allocations=new Map(indexState.candidates.map(c=>[c,{text:'',source:null,note:'未找到原框，可直接填写 text'}])),records=[],retained=[],transferred=[],links=captureAssociationTargets(),sourceCandidates=new Map(requested.map(s=>[s,[]]));
+  for(const c of indexState.candidates){const ranked=requested.map(source=>{const box=indexItemBox(source);if(!box)return null;const own=c.region?.sourceUid===source._uid,coverage=c.lines.filter(l=>{const x=(l.x1+l.x2)/2,y=(l.y1+l.y2)/2;return x>=box.x1&&x<=box.x2&&y>=box.y1&&y<=box.y2;}).length/Math.max(1,c.lines.length),area=(c.box.x2-c.box.x1)*(c.box.y2-c.box.y1),overlap=indexIntersection(c.box,box)/Math.max(1,area);return own||coverage>0||overlap>.35?{source,own,coverage,overlap,area:(box.x2-box.x1)*(box.y2-box.y1)}:null;}).filter(Boolean).sort((a,b)=>Number(b.own)-Number(a.own)||b.coverage-a.coverage||b.overlap-a.overlap||a.area-b.area||a.source.index-b.source.index);if(ranked.length)sourceCandidates.get(ranked[0].source).push(c);}
+  for(const source of requested){const text=String(source.text??''),allGroup=sourceCandidates.get(source),group=allGroup.filter(c=>c.enabled).sort((a,b)=>a.column-b.column||a.box.y1-b.box.y1||a.box.x1-b.box.x1),approval=indexState.textApprovals.get(source._uid),keep=approval?.action==='keep'||($('indexTextMode').value==='keep'&&approval?.action!=='replace');let reason='';
+    if(!group.length)reason='没有启用的对应新框，保留原框';else if(keep){reason='已选择保留原框';group.forEach(c=>allocations.set(c,{text:'',source,note:'保留原框，新框可填写 text'}));}else{
+      // 真实换行拆分，保留中间空行；每个新框只取一行，只有末框承接余文。
+      const decodeLiteral=$('indexLiteralNewlines').checked,literalCount=(text.match(/\\n/g)||[]).length,allocationText=decodeLiteral?text.replace(/\\n/g,'\n'):text;
+      const newlineHint=literalCount?(decodeLiteral?'；已按选择将 '+literalCount+' 个字面 \\n 作为换行':'；发现 '+literalCount+' 个字面 \\n，未作为换行；若它们是分行符，请勾选「将字面 \\n 作为换行分配」'):'';
+      const lines=allocationText.split(/\r\n|\r|\n/);if(lines.length>1&&lines[lines.length-1]==='')lines.pop();const count=group.length,mismatch=lines.length!==count;
+      group.forEach((c,i)=>{const piece=lines.slice(i,i===count-1?lines.length:i+1).join('\n'),note='旧 index '+source.index+' → '+(i===count-1&&lines.length>count?'第 '+(i+1)+'–'+lines.length+' 行（末框承接剩余原文）':i<lines.length?'第 '+(i+1)+' 行':'无剩余原文，留空');allocations.set(c,{text:piece,source,note:note+(mismatch?'；原文 '+lines.length+' 行 / 新框 '+count+' 个，请核对':'；一行一框，请核对')+newlineHint});});transferred.push(source);reason='按新框顺序一行一框，只有末框承接余文'+(mismatch?'；原文 '+lines.length+' 行 / 新框 '+count+' 个，仍允许写入':'')+newlineHint;if(allGroup.length!==group.length)reason+='；只分配到启用新框';if(links.some(l=>l.target===source||(l.item===source&&l.index>=0)))reason+='；关联迁移到首个新框';
+    }
+    const action=group.length&&!keep?'transfer':'retain';if(action==='retain')retained.push(source);records.push({source,group,action,reason,canReplace:group.length>0});
+  }
+  for(const[c,a]of allocations)if(Object.hasOwn(c,'textDraft'))allocations.set(c,{...a,text:c.textDraft,note:'人工编辑的待写入 text'});
+  const removal=indexRemovalSet();return {allocations,records:records.map(r=>({...r,sourceSnapshot:serializeBlock(r.source),candidateNumbers:r.group.map(c=>indexState.candidates.indexOf(c)+1)})),retained,transferred,removed:requested.filter(s=>removal.includes(s)&&!retained.includes(s)),requested,sourceSnapshots:requested.map(serializeBlock)};
+}
+function indexTextPlanSummary(p){return '写入 '+indexState.candidates.filter(c=>c.enabled).length+' 个新框；替换 '+p.removed.length+' 个旧框；保留 '+p.retained.length+' 个已选保留 / 无对应候选的旧框。核对 text 后确认，可在后续编辑前撤销本批。';}
+function confirmIndexSourceAction(uid,action){const record=buildIndexTextPlan().records.find(r=>r.source._uid===uid);if(!record)return;if(action==='replace'){if(!record.canReplace)return;indexState.replacements.add(uid);}indexState.textApprovals.set(uid,{action});updateIndexPreview();drawAllBoxes();}
+function indexCanResplit(c){return !Object.hasOwn(c,'textDraft')||confirm('已手工编辑 text，拆分会重新按原文分配。请先复制手工文字，继续？');}
+function splitIndexCandidate(c,fragments=false){const i=indexState.candidates.indexOf(c);if(i<0||!indexCanResplit(c))return;const lines=(fragments?c.lines.flatMap(l=>l.parts||[l]):c.lines).map(l=>({...l}));if(fragments)lines.forEach((l,j)=>{l.prevY=lines[j-1]?.y2??c.lines[0].prevY;l.nextY=lines[j+1]?.y1??c.lines[c.lines.length-1].nextY;});indexState.candidates.splice(i,1,...lines.map(l=>({...indexCandidate([l],c.region,c.column,c.padding,fragments?'手动拆出墨迹段，请核对':'手动拆行',c.bottomPadding,c.topPadding),enabled:c.enabled})));updateIndexPreview();drawAllBoxes();}
+function mergeIndexCandidate(c){const i=indexState.candidates.indexOf(c),next=indexState.candidates[i+1];if(!next||next.column!==c.column||!c.enabled||!next.enabled)return;const merged=indexCandidate([...c.lines,...next.lines],c.region,c.column,c.padding,'手动合并，请核对',c.bottomPadding,c.topPadding);if([c,next].some(v=>Object.hasOwn(v,'textDraft'))){const allocations=buildIndexTextPlan().allocations;merged.textDraft=[allocations.get(c).text,allocations.get(next).text].join('\n');}indexState.candidates.splice(i,2,merged);updateIndexPreview();drawAllBoxes();}
+function makeButton(text,handler,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=text;b.disabled=disabled;b.addEventListener('click',handler);return b;}
+function renderIndexTextReview(plan,preserveTextFocus=false,tiny=new Map()){
+  const cards=$('indexTextCards');if(!preserveTextFocus){cards.replaceChildren();indexState.candidates.forEach((c,i)=>{const card=document.createElement('article');card.id='index-text-card-'+i;card.className='index-text-card'+(!c.enabled?' is-off':'')+(c===indexState.selected?' is-selected':'')+(tiny.has(c)?' is-tiny':'');const header=document.createElement('header'),label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=c.enabled;check.addEventListener('change',()=>{c.enabled=check.checked;updateIndexPreview();drawAllBoxes();});label.append(check,document.createTextNode('新框 '+(i+1)+' · 第 '+(c.column+1)+' 栏 · '+c.lines.length+' 行'));header.append(label,makeButton('定位',()=>selectIndexCandidate(c,true)),makeButton('拆行',()=>splitIndexCandidate(c),c.lines.length<2));if(c.lines.some(l=>l.parts))header.append(makeButton('拆碎片',()=>splitIndexCandidate(c,true)));const next=indexState.candidates[i+1];header.append(makeButton('并下项',()=>mergeIndexCandidate(c),!next||next.column!==c.column||!c.enabled||!next.enabled));
+    const note=document.createElement('p'),area=document.createElement('textarea'),coords=document.createElement('small');note.textContent=plan.allocations.get(c).note;area.value=plan.allocations.get(c).text;area.disabled=!c.enabled;area.setAttribute('aria-label','新框 '+(i+1)+' text');area.addEventListener('input',()=>{c.textDraft=area.value;updateIndexPreview(true);});coords.textContent='['+[c.box.x1,c.box.y1,c.box.x2,c.box.y2].join(', ')+'] '+c.note+indexFragmentHint(c)+(tiny.has(c)?'；极小框：'+tiny.get(c):'');card.append(header,coords,note,area,makeButton('恢复自动分配',()=>{delete c.textDraft;updateIndexPreview();}));cards.append(card);
+  });}else indexState.candidates.forEach((c,i)=>{const note=$('index-text-card-'+i)?.querySelector('p');if(note)note.textContent=plan.allocations.get(c).note;});
+  const list=$('indexTextSources');list.replaceChildren();plan.records.forEach(r=>{const section=document.createElement('section');section.className='index-source-review'+(r.action==='retain'?' is-retained':'');const title=document.createElement('b'),pre=document.createElement('pre');title.textContent='原框 #'+r.sourceSnapshot.index+' → '+(r.action==='retain'?'保留':'新框 '+r.candidateNumbers.join(', '))+'；'+r.reason;pre.textContent=r.sourceSnapshot.text??'';section.append(title,pre);if(indexState.candidates.length)section.append(makeButton('替换此原框',()=>confirmIndexSourceAction(r.source._uid,'replace'),!r.canReplace),makeButton('保留此原框',()=>confirmIndexSourceAction(r.source._uid,'keep')));list.append(section);});
+}
+function downloadIndexTextBackup(){const snapshots=indexState.candidates.length?buildIndexTextPlan().sourceSnapshots:(indexState.undo?.textPlan.sourceSnapshots||indexRemovalSet().map(serializeBlock));if(!snapshots.length){indexMessage('本批没有原框备份，请先检测或写入一批。');return;}downloadText(JSON.stringify({page:currentToolPage,blocks:snapshots},null,2),'索引分框原框备份-page'+currentToolPage+'.json');}
+function indexApplyState(){
+  if(indexState.busy)return {reason:'正在检测'};let options;try{options=readIndexOptions();}catch(e){return {reason:e.message};}const enabled=indexState.candidates.filter(c=>c.enabled),s=indexState.snapshot;
+  if(!enabled.length)return {reason:indexState.candidates.length?'请至少启用一个候选':'请先检测所有栏'};if(!s)return {reason:'候选失效，请重新检测'};if(pdfToolHasDraft())return {reason:'输入 JSON 有未应用草稿，请先应用'};
+  if(s.page!==currentToolPage||s.loadGeneration!==pdfLoadGeneration||s.fingerprint!==indexFingerprint()||s.revision!==pdfToolRevision||s.baseline!==inputBaseline)return {reason:'数据 / PDF 已改变，请重新检测'};
+  if(enabled.some(c=>!c.box||Object.values(c.box).some(v=>!Number.isFinite(v))||c.box.x2<=c.box.x1||c.box.y2<=c.box.y1))return {reason:'候选坐标无效'};
+  if(captureAssociationTargets().some(l=>l.index>=0&&!l.target&&l.page===currentToolPage))return {reason:'有指向当前页的悬空关联，重新编号可能误指；请先在 JSON 中修复并应用'};
+  return {reason:'',options,enabled,blocking:indexBlockingItems()};
+}
+function updateIndexPreview(preserveTextFocus=false){
+  if(indexState.selected&&!indexState.candidates.includes(indexState.selected))indexState.selected=null;updateIndexOldFrames();$('indexRegions').replaceChildren();indexState.regions.forEach((r,i)=>$('indexRegions').append(makeButton('区域 '+(i+1)+(r.sourceUid?' · 旧 index '+r.sourceIndex:'')+' ['+[r.x1,r.y1,r.x2,r.y2].join(',')+'] ×',()=>{indexState.regions.splice(i,1);invalidateIndexPreview();})));
+  const plan=buildIndexTextPlan(),displayPlan=indexState.candidates.length?plan:(indexState.undo?.textPlan||plan);let options=null,tiny=new Map();try{options=readIndexOptions();tiny=indexTinyCandidates(options);}catch(e){/* 具体错误显示在写入提示。 */}
+  renderIndexTextReview(displayPlan,preserveTextFocus,tiny);$('indexTextSummary').textContent=indexState.candidates.length?indexTextPlanSummary(plan):indexState.undo?'本批已写入，可下载原框备份或安全撤销。':'检测完成后将在这里展示新框 text。';
+  $('indexTinySummary').textContent=options?'候选有 '+tiny.size+' 个可疑极小框（仅提示，不删除）。':'极小框参数无效，请填写整数或留空。';$('indexNextTiny').disabled=!options||!tiny.size||indexState.busy;$('indexScanTiny').disabled=!options||!allItems.length||indexState.busy;$('indexTinyResults').replaceChildren();if(options&&indexState.tinyScan){const hits=indexTinyPageItems(options),p=document.createElement('p');p.textContent='本页旧框：'+hits.length+' 个可疑极小框。';$('indexTinyResults').append(p);hits.forEach(h=>$('indexTinyResults').append(makeButton('index '+h.item.index+' · '+h.reason,()=>selectIndexWrittenItem(h.item,true))));}
+  const selected=indexState.candidates.indexOf(indexState.selected),item=allItems.find(i=>i._uid===selectedPdfUid);$('indexSelection').textContent=selected>=0?'当前选中：第 '+(indexState.selected.column+1)+' 栏 · 候选 '+(selected+1):item?'当前选中旧框：page '+item.page+' · index '+item.index:'点击原图候选可同步定位文本卡片。';
+  const insert=$('indexInsert'),previous=insert.value;insert.replaceChildren();const option=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;insert.append(o);};option('auto','原框所在位置（默认）');option('end','当前页末尾');option('start','当前页开头');allItems.filter(i=>i.page===currentToolPage&&!plan.removed.includes(i)).forEach(i=>{option('before:'+i._uid,'旧 index '+i.index+' 前');option('after:'+i._uid,'旧 index '+i.index+' 后');});if([...insert.options].some(o=>o.value===previous))insert.value=previous;
+  $('indexChoose').textContent=indexState.selecting?'退出圈选':'圈选一栏';$('indexPickOld').textContent=indexState.pickingOld?'结束点选':'在 PDF 上点选旧栏框';['indexChoose','indexPickOld','indexAddOld','indexDetect','indexPadding','indexTopPadding','indexBottomPadding'].forEach(id=>$(id).disabled=indexState.busy);
+  const blocking=indexBlockingItems(),explicit=indexRemovalSet().filter(i=>indexState.replacements.has(i._uid));$('indexConflictActions').hidden=!blocking.length&&!explicit.length;$('indexConflictSummary').textContent='仍重叠旧 index：'+(blocking.map(i=>i.index).join(', ')||'无')+'；额外待替换：'+(explicit.map(i=>i.index).join(', ')||'无');$('indexResolve').disabled=indexState.busy||!blocking.length;$('indexClearReplacements').disabled=indexState.busy||!explicit.length;
+  const state=indexApplyState();$('indexApply').disabled=Boolean(state.reason);$('indexApplyReason').textContent=state.reason||indexTextPlanSummary(plan);$('indexApply').textContent='确认写入 '+indexState.candidates.filter(c=>c.enabled).length+' 框 / 替换 '+plan.removed.length+' 旧框';$('indexUndo').disabled=!indexState.undo;
+}
+function captureFullState(){return {items:allItems.slice(),originals:allItems.map(item=>({item,data:clone(item)})),originalRoot:clone(_lastValidOriginalData),input:$('jsonInput').value,baseline:inputBaseline,revision:pdfToolRevision,selected:selectedPdfUid};}
+function restoreFullState(s){allItems=s.items.slice();s.originals.forEach(({item,data})=>{Object.keys(item).forEach(k=>delete item[k]);Object.assign(item,clone(data));});_lastValidOriginalData=clone(s.originalRoot);$('jsonInput').value=s.input;inputBaseline=s.baseline;pdfToolRevision=s.revision;selectedPdfUid=s.selected;}
+function applyIndexBatch(){
+  const state=indexApplyState();if(state.reason){indexMessage(state.reason);updateIndexPreview();return;}const candidates=state.enabled,textPlan=buildIndexTextPlan(),removed=textPlan.removed,pageItems=allItems.filter(i=>i.page===currentToolPage&&!removed.includes(i)).sort((a,b)=>a.index-b.index),choice=$('indexInsert').value;let slot=choice==='start'?0:pageItems.length;
+  if(!['auto','start','end'].includes(choice)){const match=/^(before|after):(.+)$/.exec(choice),index=match?pageItems.findIndex(i=>i._uid===match[2]):-1;if(index<0){indexMessage('插入锚点失效，请重新选择');return;}slot=index+(match[1]==='after'?1:0);}
+  const links=captureAssociationTargets(),tiny=indexTinyCandidates(state.options),numbers=indexState.candidates.map((c,i)=>c.enabled&&tiny.has(c)?i+1:null).filter(n=>n!==null),linked=links.filter(l=>removed.includes(l.item)||removed.includes(l.target)).filter(l=>l.target||l.index>=0).length;
+  if(!confirm((numbers.length?'可疑极小候选：'+numbers.join(', ')+'，请核对。\n':'')+indexTextPlanSummary(textPlan)+'\n删除旧 index：'+(removed.map(i=>i.index).join(', ')||'无')+'\n迁移 '+linked+' 处关联到首个新框。'+(state.blocking.length?'\n仍保留重叠旧 index：'+state.blocking.map(i=>i.index).join(', '):'')+'\n原框额外属性不会自动分配到新框，但保留在备份及撤销快照中。\n本页从 0 连续编号，确认写入？'))return;
+  const before=captureFullState(),oldSession={...indexState,replacements:new Set(indexState.replacements),textApprovals:new Map(indexState.textApprovals),regions:indexState.regions.slice(),candidates:indexState.candidates.slice()};
+  const added=candidates.map((c,i)=>{const b=c.box;return {page:currentToolPage,index:i,_uid:'block-'+(++uidSequence),position:[b.x1,b.y1,b.x2,b.y1,b.x2,b.y2,b.x1,b.y2],text:textPlan.allocations.get(c).text,attribute:{type:$('indexType').value,location:$('indexLocation').value,title_level:-1,attach_info:{attach_page:-1,attach_index:-1,is_truncated:null}}};});
+  let ordered;if(choice==='auto'){ordered=[];const placed=new Set();for(const item of allItems.filter(i=>i.page===currentToolPage).sort((a,b)=>a.index-b.index)){candidates.filter(c=>textPlan.allocations.get(c).source===item).forEach(c=>{ordered.push(added[candidates.indexOf(c)]);placed.add(c);});if(!removed.includes(item))ordered.push(item);}candidates.forEach((c,i)=>{if(!placed.has(c))ordered.push(added[i]);});}else ordered=[...pageItems.slice(0,slot),...added,...pageItems.slice(slot)];
+  const replacements=new Map();textPlan.records.forEach(r=>{if(removed.includes(r.source)&&r.group.length){const first=added[candidates.indexOf(r.group[0])];replacements.set(r.source,first);if(r.source.attribute?.attach_info)first.attribute.attach_info=clone(r.source.attribute.attach_info);}});
+  const migrated=links.map(l=>({...l,item:replacements.get(l.item)||l.item,target:replacements.get(l.target)||l.target}));
+  try{selectedPdfUid=null;preserveAssociationTargets(()=>{allItems=allItems.filter(i=>!removed.includes(i));allItems.push(...added);ordered.forEach((item,i)=>item.index=i);},migrated);resortItems();
+    indexState.undo={...before,links,loadGeneration:pdfLoadGeneration,page:currentToolPage,textPlan};invalidateIndexPreview();refreshStructureView();indexState.undo.after=indexFingerprint();indexState.undo.afterRevision=pdfToolRevision;updateIndexPreview();indexMessage('已写入 '+added.length+' 框。可查看原框备份；后续编辑之前可撤销本批。');
+  }catch(e){restoreFullState(before);const generation=indexState.generation;Object.assign(indexState,oldSession,{generation,busy:false,abort:null});updateDataSummary();updateIndexPreview();drawAllBoxes();indexMessage('写入失败，已回滚原框、text、编号、关联与额外字段：'+e.message);}
+}
+function undoIndexBatch(){
+  const undo=indexState.undo;if(!undo)return;if(undo.loadGeneration!==pdfLoadGeneration||undo.page!==currentToolPage||undo.afterRevision!==pdfToolRevision||undo.after!==indexFingerprint()||!pdfToolInputClean()||indexState.busy||indexState.candidates.length){indexMessage('之后已有编辑 / 切页 / 更换文件 / 新候选，不能安全撤销，未修改数据。');return;}
+  if(!confirm('撤销本批写入，恢复原框、text、index、跨页关联及所有额外字段？'))return;
+  const current=captureFullState();try{restoreFullState(undo);pdfToolRevision=current.revision+1;indexState.undo=null;invalidateIndexPreview();updateDataSummary();updateIndexPreview();drawAllBoxes();indexMessage('已完整恢复本批写入之前的数据，包括原来的页 / 框顺序。');}catch(e){restoreFullState(current);indexState.undo=undo;updateDataSummary();updateIndexPreview();drawAllBoxes();indexMessage('撤销失败，已恢复撤销前数据并保留记录：'+e.message);}
+}
+// Only JSON draft input increments revision; candidate edits remain isolated until batch commit.
+$('jsonInput').addEventListener('input',()=>{++importGeneration;notePdfToolMutation();jsonMessage('输入已有未应用草稿，当前数据不变。请校验并应用。');});
+$('readFile').onclick=()=>$('jsonFile').click();$('jsonFile').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)fillImportedInput(()=>file.text());};
+$('readClipboard').onclick=()=>fillImportedInput(()=>{if(!navigator.clipboard?.readText)throw new Error('当前环境不支持读取剪贴板，请手动粘贴');return navigator.clipboard.readText();});
+$('validateJson').onclick=()=>{try{parseInput();jsonMessage('结构有效；仅检查安全数据结构，不进行业务质检。尚未应用。');}catch(e){jsonMessage('结构无效：'+e.message+'。草稿未覆盖。');}};$('applyJson').onclick=applyJsonInput;
+$('copyJson').onclick=async()=>{try{const text=exportText();await copyText(text);jsonMessage('已复制完整已应用 JSON。');}catch(e){jsonMessage('复制失败：'+e.message+'。未覆盖输入草稿。');}};
+$('downloadJson').onclick=()=>{try{downloadText(exportText(),'索引分框完整数据.json');jsonMessage('已下载完整已应用 JSON。');}catch(e){jsonMessage('下载失败：'+e.message+'。未覆盖输入草稿。');}};
+$('loadPdf').onclick=()=>$('pdfFile').click();$('pdfFile').onchange=e=>{const file=e.target.files[0];e.target.value='';void loadPdfFile(file);};
+$('retryPdfBridge').onclick=()=>{void loadPdfFromBridge(false);};
+$('cancelPdfBridge').onclick=()=>{cancelPdfBridgeLoad();pdfLoadMessage('已取消插件读取，不再接收该次后台结果；可下载 PDF 后本地加载。');};
+$('prevPage').onclick=()=>selectPdfToolPage(currentToolPage===null?1:currentToolPage);$('nextPage').onclick=()=>selectPdfToolPage(currentToolPage===null?1:currentToolPage+2);$('goPage').onclick=()=>selectPdfToolPage($('pdfPage').value);$('pdfPage').onkeydown=e=>{if(e.key==='Enter')selectPdfToolPage(e.target.value);};
+$('zoomOut').onclick=()=>setZoom(Math.max(25,Math.round(pdfZoom*100)-25));$('zoomIn').onclick=()=>setZoom(Math.min(300,Math.round(pdfZoom*100)+25));$('zoomFit').onclick=()=>setZoom(100);$('zoomValue').onchange=e=>setZoom(e.target.value);
+const actions={indexChoose:startIndexRegion,indexPickOld:startIndexOldPicking,indexClear:clearIndexRegions,indexDetect:detectIndexRegions,indexAddOld:addCheckedIndexOldFrames,indexNextTiny:locateNextTinyCandidate,indexScanTiny:()=>{indexState.tinyScan=true;updateIndexPreview();drawAllBoxes();},indexResolve:replaceIndexConflicts,indexClearReplacements:()=>{indexState.replacements.clear();updateIndexPreview();drawAllBoxes();},indexBackup:downloadIndexTextBackup,indexApply:applyIndexBatch,indexUndo:undoIndexBatch};for(const[id,handler]of Object.entries(actions))$(id).onclick=handler;
+['indexThreshold','indexGap','indexInk','indexMerge','indexIndent','indexFragments'].forEach(id=>$(id).addEventListener('input',()=>{invalidateIndexPreview();indexMessage('检测参数改变，请重新检测。');}));
+['indexPadding','indexBottomPadding','indexTopPadding'].forEach(id=>$(id).addEventListener('input',updateIndexPadding));
+['indexTinyWidth','indexTinyHeight','indexTinyArea','indexTextMode','indexLiteralNewlines','indexReplace','indexType','indexLocation'].forEach(id=>$(id).addEventListener('input',()=>{updateIndexPreview();drawAllBoxes();}));
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);const anchor=capturePdfAnchor();resizeTimer=setTimeout(()=>{if(indexState.drag){cancelIndexDrag();indexMessage('窗口尺寸变化，当前未完成圈选已取消，请重新圈选。');}if(pdfDoc)renderPdfPage(anchor);},180);});
+window.addEventListener('beforeunload',e=>{if(indexState.busy||indexState.candidates.length||(_lastValidOriginalData&&pdfToolRevision>1)){e.preventDefault();e.returnValue='';}});
+updateIndexPreview();if(!window.pdfjsLib)jsonMessage('PDF.js CDN 脚本未加载，JSON 功能仍可用；请检查网络后刷新。');
+</script>
+</body>
+</html>
