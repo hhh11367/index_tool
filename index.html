@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light;--ink:#17243a;--muted:#66758a;--line:#dce4ed;--primary:#4f46e5;--surface:#fff}
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--ink)}button:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--primary);color:white;border-color:var(--primary)}button.primary:hover:not(:disabled){color:white;background:#4338ca}input[type=number]{width:80px}input,select{border:1px solid var(--line);padding:5px;border-radius:6px}input[type=checkbox]{accent-color:var(--primary)}textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical;line-height:1.6}textarea:focus,input:focus,button:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:12px 0}p{margin:8px 0}small,.muted{color:var(--muted)}.top{padding:20px 24px;background:linear-gradient(120deg,#fff,#edf0ff);border-bottom:1px solid var(--line)}.top p{margin:4px 0}.shell{padding:18px 24px;max-width:1900px;margin:auto}.panel,details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:10px}.toolbar,.index-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}.toolbar label,.index-controls label{display:flex;gap:6px;align-items:center}.workspace{display:grid;grid-template-columns:minmax(400px,.9fr) minmax(420px,1.1fr);gap:18px;align-items:start}#jsonInput{height:190px;font:13px/1.6 Consolas,monospace}#jsonStatus,#indexStatus{white-space:pre-wrap;background:#eef2ff;border-left:3px solid #818cf8;padding:10px;border-radius:6px}#dataSummary{font-size:13px;color:var(--muted)}#pdfPanel{position:sticky;top:12px;padding:0;overflow:hidden}#pdfPanel .pdf-head{padding:12px 14px;border-bottom:1px solid var(--line)}#pdfScroll{height:calc(100vh - 190px);min-height:420px;overflow:auto;background:#dce3eb;padding:12px}.pdf-sheet{position:relative;margin:0 auto;box-shadow:0 3px 15px #24304a25;background:white}.pdf-sheet canvas{display:block}.pdf-sheet svg{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}.pdf-box{fill:transparent;stroke:#3b82f6;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}.pdf-box.active{stroke:#dc2626;stroke-width:3;fill:#ef444420}.pdf-box.is-tiny{stroke:#ea580c}.index-preview-box{fill:#8b5cf614;stroke:#7c3aed;stroke-width:1.5;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;cursor:pointer}.index-preview-box.is-off{opacity:.3}.index-preview-box.is-tiny{stroke:#ea580c;fill:#fb923c25}.index-preview-box.is-selected{stroke:#db2777;stroke-width:3;fill:#ec489925}.index-selected-label{fill:#be185d;stroke:white;stroke-width:2;paint-order:stroke;pointer-events:none}.index-selecting svg{cursor:crosshair}.index-picking-old .pdf-box{fill:#06b6d410;cursor:copy}#indexOldFrames{max-height:210px;overflow:auto}#indexOldFrames label{display:flex;align-items:center;gap:8px;padding:6px;border-radius:5px}#indexOldFrames label.is-selected{background:#fee2e2}#indexRegions button{margin:3px;font-size:12px}.index-text-card,.index-source-review{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.index-text-card header{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.index-text-card header label{font-weight:600;margin-right:auto}.index-text-card header button{font-size:12px;padding:4px 7px}.index-text-card textarea{min-height:90px}.index-text-card.is-selected{border-color:#ec4899;background:#fdf2f8}.index-text-card.is-off{opacity:.55}.index-text-card.is-tiny{border-left:4px solid #ea580c}.index-source-review{background:#f8fafc}.index-source-review.is-retained{border-left:3px solid #f59e0b}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font:13px/1.6 Consolas,monospace}.index-actions{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.index-actions button{width:100%;font-weight:bold}#indexTinyResults button{display:block;margin:5px 0;text-align:left}.notice{color:#9a5a12;background:#fff7e6;padding:8px;border-radius:6px}.empty{padding:50px 20px;text-align:center;color:var(--muted)}[hidden]{display:none!important}@media(max-width:1000px){.workspace{grid-template-columns:1fr}#pdfPanel{position:relative;top:0}.shell{padding:12px}#pdfScroll{height:65vh}.top{padding:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.pdf-link-panel{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12px}.pdf-link-url{display:block;overflow-wrap:anywhere;max-height:70px;overflow:auto;color:var(--muted);font:12px/1.5 Consolas,monospace}.pdf-download-link{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;color:var(--primary);text-decoration:none}.pdf-download-link:hover{border-color:var(--primary)}#pdfLoadStatus{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;color:var(--muted)}.pdf-link-panel details{padding:8px;margin:8px 0 0}
+.pdf-download-link{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;color:var(--primary);text-decoration:none}.pdf-download-link:hover{border-color:var(--primary)}#pdfLoadStatus{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:6px 0;color:var(--muted)}#pdfPanel .pdf-head{padding:8px}#pdfPanel .pdf-toolbar{flex-wrap:nowrap;overflow-x:auto;margin:0;gap:6px}#pdfPanel .pdf-toolbar>*{flex-shrink:0;white-space:nowrap}#pdfPanel .pdf-toolbar h2{font-size:14px;margin:0 4px 0 0}#pdfPanel .pdf-toolbar button{padding:5px 7px;font-size:12px}#pdfPanel .pdf-toolbar label{font-size:12px;gap:4px}#pdfPanel .pdf-toolbar input{width:46px;padding:3px}#pdfPageInfo{font-size:12px}#pdfName{max-width:100px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 @media(min-width:1001px){#pdfPanel{height:calc(100vh - 24px);display:flex;flex-direction:column;min-height:0}#pdfPanel .pdf-head{flex-shrink:0;max-height:55%;overflow:auto}#pdfScroll{height:auto;min-height:0;flex:1}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" onerror="this.dataset.failed='1'"></script>
@@ -17,7 +17,8 @@
 <header class="top"><h1>索引分框工作台</h1><p class="muted">圈选正文栏 → 像素分行 → 核对原文 → 整批写入。仅索引功能，不进行文字识别。</p></header>
 <main class="shell">
 <section class="panel">
-<div class="toolbar"><button id="readFile">从文件读取 JSON</button><button id="readClipboard">从剪贴板读取 JSON</button><button id="validateJson">校验结构</button><button id="applyJson" class="primary">应用 JSON</button><button id="copyJson">复制完整 JSON</button><button id="downloadJson">下载完整 JSON</button></div>
+<div class="toolbar"><button id="readFile">从文件读取 JSON</button><button id="readClipboard">从剪贴板读取 JSON</button><button id="validateJson">校验结构</button><button id="applyJson" class="primary">应用 JSON</button><button id="copyJson">复制完整 JSON</button><button id="downloadJson">下载完整 JSON</button><a id="pdfDownload" class="pdf-download-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>下载 PDF</a><button id="retryPdfBridge" disabled hidden>尝试插件读取</button><button id="cancelPdfBridge" hidden>取消自动读取</button></div>
+<p id="pdfLoadStatus" role="status" aria-live="polite">优先使用「本地加载 PDF」；应用 JSON 后尝试插件读取，失败可下载 PDF 后本地加载。</p>
 <details id="jsonPanel" open><summary>显示 / 隐藏 JSON 输入</summary>
 <input id="jsonFile" type="file" accept=".json,.txt,application/json" hidden>
 <textarea id="jsonInput" spellcheck="false" aria-label="标注 JSON 输入" placeholder="粘贴含 contents 或 annotation_ocr_result.contents 的完整 JSON。读取只填输入，点击应用后才加载数据。"></textarea>
@@ -39,20 +40,22 @@
 <details><summary>极小框提示</summary><div class="index-controls"><label>宽 ≤ px <input id="indexTinyWidth" type="number" min="1" max="500" placeholder="自动"></label><label>高 ≤ px <input id="indexTinyHeight" type="number" min="1" max="500" placeholder="自动"></label><label>面积 ≤ px² <input id="indexTinyArea" type="number" min="1" max="250000" placeholder="自动"></label></div><p id="indexTinySummary"></p><div class="toolbar"><button id="indexNextTiny">定位下一个极小候选</button><button id="indexScanTiny">扫描本页旧框</button></div><div id="indexTinyResults"></div></details>
 <div class="index-controls"><label>type <select id="indexType"><option>paragraph</option><option>contents</option><option>list</option><option>reference</option></select></label><label>location <select id="indexLocation"><option>main</option><option>sidebar</option><option>footnote</option></select></label></div>
 <label><input id="indexReplace" type="checkbox" checked> 分框后替换原框（默认）</label>
-<div class="index-controls"><label>原文分配 <select id="indexTextMode"><option value="lines">一行一框，余文放末框</option><option value="keep">保留原框，新框留空</option></select></label><label><input id="indexLiteralNewlines" type="checkbox"> 将字面 \n 作为换行分配（双重转义原文）</label></div>
+<div class="index-controls"><label>原文分配 <select id="indexTextMode"><option value="lines">按分隔方式分配，余文放末框</option><option value="keep">保留原框，新框留空</option></select></label><label><input id="indexLiteralNewlines" type="checkbox"> 将字面 \n / \r 作为换行分配（双重转义原文）</label></div>
 <div class="index-controls"><label>整批插入 <select id="indexInsert"><option value="auto">原框所在位置（默认）</option></select></label></div>
 <div id="indexConflictActions" class="notice" hidden><p id="indexConflictSummary"></p><button id="indexResolve">将重叠旧框加入替换名单</button><button id="indexClearReplacements">取消额外替换</button></div>
 <p id="indexStatus" role="status" aria-live="polite">请应用 JSON 并加载本地 PDF，再圈选或点选旧栏框。</p><p id="indexSelection" class="muted"></p>
-<section id="indexTextReview"><h3>文本候选与核对</h3><p id="indexTextSummary"></p><p class="muted">每个原框的 text 按真实换行拆分，第 1 行填对应第 1 框、第 2 行填第 2 框，依次分配；不按框内检测行数取多行，只有最后一框承接余文，多出的新框留空。中间空行占一框，末尾一个换行不额外占框。行数不一致只提示、不拦截。字面反斜杠+n 默认不拆；若原文只有这种分隔符，请勾选「将字面 \n 作为换行分配」。选项仅影响自动分配，不改原框；公式 / 代码可能含同样字符，请核对。手工编辑仍优先，可点击「恢复自动分配」，最后统一确认写入。</p><div id="indexTextCards"></div>
+<!-- <section id="indexTextReview"><div class="toolbar"><h3>文本候选与核对</h3><label>文字分隔 <select id="indexTextSplit"><option value="lines">逐行，保留空行（原逻辑）</option><option value="nonempty">逐行，忽略空白行</option><option value="paragraphs">按空行分段（段内换行保留）</option></select></label><button id="indexRedistributeText" disabled title="人工合并、拆分或排除框后，按当前启用框重新分配原框 text；不改变框的位置">重新分配文字</button></div><p id="indexTextSummary"></p><p class="muted">按所选文字分隔方式，第 1 行 / 段填第 1 框，依次分配；仅末框承接余文，多出的框留空，不按框内检测行数取多行。默认保留中间空行、末尾一个换行不占框；条目间有多余空行时选「逐行，忽略空白行」；条目内部也有换行、条目间用空行分隔时选「按空行分段」，保留段内换行。空白行包含仅有空格 / Tab / 全角空格的行；连续空白行作为一处分段边界。不会裁剪非空行的缩进、空格或按编号 / 标点猜分界；没有可靠分隔或一段含多条时请手工编辑。支持真实 CRLF / CR / LF 及 Unicode 换行；字面反斜杠+n/r 默认不拆，确为双重转义分隔符时再勾选转换，公式 / 代码请谨慎。分隔方式与框数不匹配只提示，不拦截。多个原框分别分配；选择保留的原框及手工文字不自动覆盖。人工校正框或切换分隔方式后，可点击「重新分配文字」清除对应手工草稿再分配（先确认），不重新检测或改变框，最后统一确认写入。原框 text 不变，可下载原框备份核对。</p><div id="indexTextCards"></div> -->
+<section id="indexTextReview"><div class="toolbar"><h3>文本候选与核对</h3><label>文字分隔 <select id="indexTextSplit"><option value="lines">逐行，保留空行（原逻辑）</option><option value="nonempty">逐行，忽略空白行</option><option value="paragraphs">按空行分段（段内换行保留）</option></select></label><button id="indexRedistributeText" disabled title="人工合并、拆分或排除框后，按当前启用框重新分配原框 text；不改变框的位置">重新分配文字</button></div><p id="indexTextSummary"></p><div id="indexTextCards"></div>
 <details><summary>原框文本与替换核对</summary><div id="indexTextSources"></div></details>
 <button id="indexBackup">下载原框备份</button></section>
 <div class="index-actions"><p id="indexApplyReason"></p><button id="indexApply" class="primary" disabled>确认写入</button></div><div class="toolbar"><button id="indexUndo" disabled>撤销本次分框写入</button></div>
 <p class="muted">本页写入后从 0 连续编号，其余旧框相对顺序保留。跨页关联迁移到首个新框。整批撤销只允许在之后没有编辑、切页或更换文件时使用。</p>
 </section>
-<aside id="pdfPanel" class="panel"><div class="pdf-head"><h2>PDF 原图</h2><div class="toolbar"><button id="loadPdf">本地加载 PDF</button><span id="pdfName" class="muted"></span></div><input id="pdfFile" type="file" accept=".pdf,application/pdf" hidden>
-<div class="toolbar"><button id="prevPage">上一页</button><label>PDF 页 <input id="pdfPage" type="number" min="1" value="1"></label><button id="goPage">切换</button><button id="nextPage">下一页</button><span id="pdfPageInfo"></span></div>
-<div class="toolbar"><button id="zoomOut">−</button><label>缩放 <input id="zoomValue" type="number" min="25" max="300" step="25" value="100"> %</label><button id="zoomIn">＋</button><button id="zoomFit">适配宽度</button></div><small>100% = 适配宽度 · page / index 为 0 基 · 蓝色旧框 / 紫色候选 / 橙色极小框</small>
-<div class="pdf-link-panel"><b>JSON 中的 PDF 地址</b><span id="pdfLinkUrl" class="pdf-link-url">应用 JSON 后显示下载链接。</span><div class="toolbar"><a id="pdfDownload" class="pdf-download-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>下载 / 打开 PDF</a><button id="retryPdfBridge" disabled>尝试插件读取</button><button id="cancelPdfBridge" hidden>取消自动读取</button></div><p id="pdfLoadStatus" role="status" aria-live="polite">优先使用「本地加载 PDF」，也可在应用 JSON 后自动尝试插件读取。</p><small>跨域链接可能先在新标签页打开 PDF，请使用浏览器下载，再点击上方「本地加载 PDF」。不会自动弹出下载窗口。</small><details><summary>插件桥接与失败处理</summary><p>支持 AGI PDF 修复版与 Lite 的 PDF 中转协议，仅发送 PDF 地址，不发送 JSON、文字或本地文件，不调用 OCR / 回填接口。请仅应用可信 JSON，自动读取会请求其中的 PDF 地址。</p><p>插件必须向当前页面注入桥接，并获准访问 PDF 网站。GitHub Pages / 自定义域名需包含在插件的网页匹配范围中；本地 HTML 需在扩展详情开启「允许访问文件网址」。修改插件权限后刷新本页再重试。</p><p>未安装插件、桥接未注入、网络 / 登录失败或链接过期时，请点击「下载 / 打开 PDF」。若新标签页也打不开，请检查网络、登录或重新获取链接。自动读取失败不影响 JSON；本地 PDF 不会被自动覆盖。</p></details></div></div><div id="pdfScroll"><div class="empty">选择本地 PDF 后显示当前页。</div></div></aside>
+<aside id="pdfPanel" class="panel"><div class="pdf-head"><div class="toolbar pdf-toolbar" aria-label="PDF 操作栏">
+<h2 title="100% = 适配宽度；page / index 为 0 基；蓝色旧框 / 紫色候选 / 橙色极小框">PDF 原图</h2><button id="loadPdf">本地加载 PDF</button>
+<button id="prevPage">上一页</button><label>页 <input id="pdfPage" type="number" min="1" value="1"></label><button id="goPage">切换</button><button id="nextPage">下一页</button>
+<button id="zoomOut" aria-label="缩小 PDF">−</button><label title="100% = 适配宽度">缩放 <input id="zoomValue" type="number" min="25" max="300" step="25" value="100"> %</label><button id="zoomIn" aria-label="放大 PDF">＋</button><button id="zoomFit">适配宽度</button><span id="pdfPageInfo"></span><span id="pdfName" class="muted"></span>
+</div><input id="pdfFile" type="file" accept=".pdf,application/pdf" hidden></div><div id="pdfScroll"><div class="empty">选择本地 PDF 后显示当前页。</div></div></aside>
 </div></main>
 <script>
 'use strict';
@@ -129,7 +132,7 @@ function applyJsonInput(){
     allItems=body.contents.flatMap(p=>p.blocks.map(b=>{const item={...clone(b),page:p.page,_uid:'block-'+(++uidSequence)};if(!Object.hasOwn(b,'page'))inheritedPageItems.add(item);return item;}));inputBaseline=$('jsonInput').value;++pdfToolRevision;
     updatePdfLink();
     if(pdfSource==='bridge' && loadedPdfUrl!==currentPdfUrl){clearLoadedPdf();$('pdfScroll').textContent='JSON 的 PDF 地址已改变，请等待插件读取或加载对应本地 PDF。';}
-    updateDataSummary();updateIndexPreview();drawAllBoxes();jsonMessage('结构有效，JSON 已应用。未重编号或更改原框坐标；本地 PDF 优先，插件读取状态和下载链接见右侧。');
+    updateDataSummary();updateIndexPreview();drawAllBoxes();jsonMessage('结构有效，JSON 已应用。未重编号或更改原框坐标；本地 PDF 优先，插件读取状态和 PDF 下载按钮见顶部 JSON 输入区。');
     void loadPdfFromBridge(true);
   }catch(e){jsonMessage('应用失败：'+e.message+'。输入草稿及已应用数据均未覆盖。');}
 }
@@ -196,7 +199,7 @@ async function preparePdfForRendering(buffer){
     return {data:await source.save({updateFieldAppearances:false}),fontNotice:'已启用旧式 GB2312 字体兼容：'+[...replacements].join('；')+'。字体外观可能不同，请核对原图。'};
   }catch(e){console.warn('Legacy font adaptation unavailable',e);return {...unchanged,fontNotice:'字体兼容检测未完成，保留原始 PDF；若乱码请核对原文件。'};}
 }
-function pdfLoadMessage(text){$('pdfLoadStatus').textContent=text;}
+function pdfLoadMessage(text){$('pdfLoadStatus').textContent=text;$('pdfLoadStatus').title=text;}
 function normalizePdfUrl(value){
   if(value===undefined||value===null||value==='')return '';
   if(typeof value!=='string')throw new Error('agi_data_pdf_s3url 必须是 HTTP / HTTPS 地址字符串');
@@ -205,14 +208,13 @@ function normalizePdfUrl(value){
   return parsed.href;
 }
 function updatePdfLink(){
-  currentPdfUrl='';const link=$('pdfDownload');link.hidden=true;link.removeAttribute('href');
+  currentPdfUrl='';const link=$('pdfDownload');link.hidden=true;link.removeAttribute('href');link.removeAttribute('title');
   const raw=_lastValidOriginalData?.agi_data_pdf_s3url;
-  $('pdfLinkUrl').textContent=typeof raw==='string'&&raw?raw:'JSON 未提供 agi_data_pdf_s3url；请使用本地 PDF。';
-  try{currentPdfUrl=normalizePdfUrl(raw);if(currentPdfUrl){link.href=currentPdfUrl;link.hidden=false;pdfLoadMessage('已找到 PDF 下载链接，准备尝试插件桥接；可随时选择本地 PDF。');}else pdfLoadMessage('JSON 没有 PDF 地址，请点击「本地加载 PDF」。');}
+  try{currentPdfUrl=normalizePdfUrl(raw);if(currentPdfUrl){link.href=currentPdfUrl;link.title='下载 / 打开 PDF（跨域链接可能在新标签页打开，请使用浏览器下载）：'+currentPdfUrl;link.hidden=false;pdfLoadMessage('已找到 PDF 下载链接，准备尝试插件桥接；可随时选择本地 PDF。');}else pdfLoadMessage('JSON 没有 PDF 地址，请点击「本地加载 PDF」。');}
   catch(e){pdfLoadMessage(e.message+'；JSON 仍可使用，请手动获取 PDF 后本地加载。');}
   updatePdfBridgeControls();
 }
-function updatePdfBridgeControls(){const busy=Boolean(activePdfBridgeController);$('retryPdfBridge').disabled=!currentPdfUrl||busy;$('cancelPdfBridge').hidden=!busy;}
+function updatePdfBridgeControls(){const busy=Boolean(activePdfBridgeController);$('retryPdfBridge').hidden=!currentPdfUrl;$('retryPdfBridge').disabled=!currentPdfUrl||busy;$('cancelPdfBridge').hidden=!busy;}
 function cancelPdfBridgeLoad(){++pdfBridgeGeneration;activePdfBridgeController?.abort();activePdfBridgeController=null;updatePdfBridgeControls();}
 function clearLoadedPdf(){
   ++pdfLoadGeneration;cancelPdfRendering();clearPdfRasterCache();pendingPdfLoadingTasks.forEach(task=>task.destroy().catch(()=>{}));pendingPdfLoadingTasks.clear();pendingPdfRenderTasks.forEach(task=>task.cancel());pendingPdfRenderTasks.clear();pdfPageCanvases={};currentToolPage=null;selectedPdfUid=null;
@@ -319,7 +321,7 @@ async function loadPdfFromBridge(automatic=false){
     pdfLoadMessage('插件已返回 PDF，正在解析和渲染…');
     const loaded=await loadPdfBuffer(buffer,'插件读取 PDF','bridge',url,load,valid,controller.signal);
     if(generation===pdfBridgeGeneration)pdfLoadMessage(loaded?'已通过插件加载 PDF；索引分框与 text 分配规则不变。':'读取期间数据 / 页面或候选已改变，未替换 PDF；请处理完成后重试。');
-  }catch(e){if(generation===pdfBridgeGeneration&&!controller.signal.aborted)pdfLoadMessage('插件读取未成功：'+e.message+'\n请点击「下载 / 打开 PDF」，保存后用「本地加载 PDF」。JSON 与原有 PDF 保持不变。');}
+  }catch(e){if(generation===pdfBridgeGeneration&&!controller.signal.aborted)pdfLoadMessage('插件读取未成功：'+e.message+'\n请点击顶部「下载 PDF」，保存后用「本地加载 PDF」。JSON 与原有 PDF 保持不变。');}
   finally{if(activePdfBridgeController===controller){activePdfBridgeController=null;updatePdfBridgeControls();}}
 }
 async function loadPdfFile(file){
@@ -483,16 +485,37 @@ function renderIndexOverlay(group){
   indexState.candidates.forEach((c,i)=>{const rect=document.createElementNS(ns,'rect'),b=c.box;rect.dataset.candidateIndex=String(i);for(const[k,v]of Object.entries({x:b.x1,y:b.y1,width:b.x2-b.x1,height:b.y2-b.y1}))rect.setAttribute(k,v);rect.setAttribute('class','index-preview-box'+(tiny.has(c)?' is-tiny':'')+(!c.enabled?' is-off':'')+(indexState.selected===c?' is-selected':''));const title=document.createElementNS(ns,'title');title.textContent='候选 '+(i+1)+'（点击定位 / 双击排除或恢复）'+indexFragmentHint(c);rect.append(title);rect.addEventListener('click',e=>{e.stopPropagation();selectIndexCandidate(c);});rect.addEventListener('dblclick',e=>{e.stopPropagation();c.enabled=!c.enabled;updateIndexPreview();drawAllBoxes();});group.append(rect);});updateIndexSelectionLabel(group);
 }
 function indexPreviewSources(){return [...new Set([...indexRemovalSet(),...indexState.candidates.flatMap(c=>indexConflicts(c,[]))])];}
+// Split only the allocation copy. Keep original source text and nonblank line whitespace intact.
+function splitIndexSourceText(text){
+  const mode=$('indexTextSplit').value,decodeLiteral=$('indexLiteralNewlines').checked;
+  const literalPattern=/\\r\\n|\\[nr]/g,literalCount=(text.match(literalPattern)||[]).length;
+  const copy=decodeLiteral?text.replace(literalPattern,()=> '\n'):text;
+  const lines=copy.split(/\r\n|[\r\n\u2028\u2029]/),isBlank=line=>/^\s*$/.test(line);
+  let parts,unit='行',separator='\n',hint='逐行，保留空行';
+  if(mode==='nonempty'){
+    parts=lines.filter(line=>!isBlank(line));hint='逐行，忽略空白行';
+  }else if(mode==='paragraphs'){
+    parts=[];let paragraph=[];
+    const flush=()=>{if(paragraph.length){parts.push(paragraph.join('\n'));paragraph=[];}};
+    lines.forEach(line=>{if(isBlank(line))flush();else paragraph.push(line);});flush();
+    unit='段';separator='\n\n';hint='按空行分段，段内换行保留';
+  }else{
+    parts=lines.slice();if(parts.length>1&&parts[parts.length-1]==='')parts.pop();
+  }
+  const blankCount=lines.filter(isBlank).length;
+  if(mode!=='lines'&&blankCount)hint+='；'+blankCount+' 个空白行仅作分隔，不占框（含首尾空白）';
+  if(mode==='lines'&&lines.slice(0,-1).some(isBlank))hint+='；空白行会占框，若为多余分隔可选「忽略空白行」或「按空行分段」';
+  if(!parts.length)hint+='；未找到非空文字，新框留空';
+  if(literalCount)hint+=decodeLiteral?'；已将 '+literalCount+' 处字面 \\n / \\r 分隔作为换行':'；发现 '+literalCount+' 处字面 \\n / \\r，未转换，确为分隔符时再勾选转换';
+  return {parts,unit,separator,hint};
+}
 function buildIndexTextPlan(requested=indexPreviewSources()){
   const allocations=new Map(indexState.candidates.map(c=>[c,{text:'',source:null,note:'未找到原框，可直接填写 text'}])),records=[],retained=[],transferred=[],links=captureAssociationTargets(),sourceCandidates=new Map(requested.map(s=>[s,[]]));
   for(const c of indexState.candidates){const ranked=requested.map(source=>{const box=indexItemBox(source);if(!box)return null;const own=c.region?.sourceUid===source._uid,coverage=c.lines.filter(l=>{const x=(l.x1+l.x2)/2,y=(l.y1+l.y2)/2;return x>=box.x1&&x<=box.x2&&y>=box.y1&&y<=box.y2;}).length/Math.max(1,c.lines.length),area=(c.box.x2-c.box.x1)*(c.box.y2-c.box.y1),overlap=indexIntersection(c.box,box)/Math.max(1,area);return own||coverage>0||overlap>.35?{source,own,coverage,overlap,area:(box.x2-box.x1)*(box.y2-box.y1)}:null;}).filter(Boolean).sort((a,b)=>Number(b.own)-Number(a.own)||b.coverage-a.coverage||b.overlap-a.overlap||a.area-b.area||a.source.index-b.source.index);if(ranked.length)sourceCandidates.get(ranked[0].source).push(c);}
   for(const source of requested){const text=String(source.text??''),allGroup=sourceCandidates.get(source),group=allGroup.filter(c=>c.enabled).sort((a,b)=>a.column-b.column||a.box.y1-b.box.y1||a.box.x1-b.box.x1),approval=indexState.textApprovals.get(source._uid),keep=approval?.action==='keep'||($('indexTextMode').value==='keep'&&approval?.action!=='replace');let reason='';
     if(!group.length)reason='没有启用的对应新框，保留原框';else if(keep){reason='已选择保留原框';group.forEach(c=>allocations.set(c,{text:'',source,note:'保留原框，新框可填写 text'}));}else{
-      // 真实换行拆分，保留中间空行；每个新框只取一行，只有末框承接余文。
-      const decodeLiteral=$('indexLiteralNewlines').checked,literalCount=(text.match(/\\n/g)||[]).length,allocationText=decodeLiteral?text.replace(/\\n/g,'\n'):text;
-      const newlineHint=literalCount?(decodeLiteral?'；已按选择将 '+literalCount+' 个字面 \\n 作为换行':'；发现 '+literalCount+' 个字面 \\n，未作为换行；若它们是分行符，请勾选「将字面 \\n 作为换行分配」'):'';
-      const lines=allocationText.split(/\r\n|\r|\n/);if(lines.length>1&&lines[lines.length-1]==='')lines.pop();const count=group.length,mismatch=lines.length!==count;
-      group.forEach((c,i)=>{const piece=lines.slice(i,i===count-1?lines.length:i+1).join('\n'),note='旧 index '+source.index+' → '+(i===count-1&&lines.length>count?'第 '+(i+1)+'–'+lines.length+' 行（末框承接剩余原文）':i<lines.length?'第 '+(i+1)+' 行':'无剩余原文，留空');allocations.set(c,{text:piece,source,note:note+(mismatch?'；原文 '+lines.length+' 行 / 新框 '+count+' 个，请核对':'；一行一框，请核对')+newlineHint});});transferred.push(source);reason='按新框顺序一行一框，只有末框承接余文'+(mismatch?'；原文 '+lines.length+' 行 / 新框 '+count+' 个，仍允许写入':'')+newlineHint;if(allGroup.length!==group.length)reason+='；只分配到启用新框';if(links.some(l=>l.target===source||(l.item===source&&l.index>=0)))reason+='；关联迁移到首个新框';
+      const {parts,unit,separator,hint}=splitIndexSourceText(text),count=group.length,mismatch=parts.length!==count;
+      group.forEach((c,i)=>{const piece=parts.slice(i,i===count-1?parts.length:i+1).join(separator),note='旧 index '+source.index+' → '+(i===count-1&&parts.length>count?'第 '+(i+1)+'–'+parts.length+' '+unit+'（末框承接余文）':i<parts.length?'第 '+(i+1)+' '+unit:'无剩余原文，留空');allocations.set(c,{text:piece,source,note:note+'；分隔后 '+parts.length+' '+unit+' / 新框 '+count+' 个'+(mismatch?'，数量不一致，请核对':'，一'+unit+'一框，请核对')+'；'+hint});});transferred.push(source);reason='分隔后 '+parts.length+' '+unit+' / 新框 '+count+' 个；'+hint+'；按顺序一'+unit+'一框，只有末框承接余文'+(mismatch?'；数量不一致，仍允许写入':'');if(allGroup.length!==group.length)reason+='；只分配到启用新框';if(links.some(l=>l.target===source||(l.item===source&&l.index>=0)))reason+='；关联迁移到首个新框';
     }
     const action=group.length&&!keep?'transfer':'retain';if(action==='retain')retained.push(source);records.push({source,group,action,reason,canReplace:group.length>0});
   }
@@ -501,6 +524,17 @@ function buildIndexTextPlan(requested=indexPreviewSources()){
 }
 function indexTextPlanSummary(p){return '写入 '+indexState.candidates.filter(c=>c.enabled).length+' 个新框；替换 '+p.removed.length+' 个旧框；保留 '+p.retained.length+' 个已选保留 / 无对应候选的旧框。核对 text 后确认，可在后续编辑前撤销本批。';}
 function confirmIndexSourceAction(uid,action){const record=buildIndexTextPlan().records.find(r=>r.source._uid===uid);if(!record)return;if(action==='replace'){if(!record.canReplace)return;indexState.replacements.add(uid);}indexState.textApprovals.set(uid,{action});updateIndexPreview();drawAllBoxes();}
+function redistributeIndexText(){
+  const state=indexApplyState();if(state.reason){indexMessage(state.reason);return;}
+  const records=buildIndexTextPlan().records.filter(r=>r.action==='transfer');
+  const candidates=records.flatMap(r=>r.group);
+  if(!candidates.length){indexMessage('没有可分配的原框文字，请检查对应原框及「原文分配 / 保留此原框」选项。');return;}
+  const edited=candidates.filter(c=>Object.hasOwn(c,'textDraft'));
+  if(edited.length&&!confirm('按当前 '+candidates.length+' 个启用框，从对应原框 text 按「'+$('indexTextSplit').selectedOptions[0].textContent+'」重新分配。\n将覆盖其中 '+edited.length+' 个框的手工 / 合并文字，请先复制需要保留的内容。\n不会改变框的位置、合并结果或原框，继续？'))return;
+  candidates.forEach(c=>delete c.textDraft);
+  updateIndexPreview();drawAllBoxes();
+  indexMessage('已按「'+$('indexTextSplit').selectedOptions[0].textContent+'」向当前 '+candidates.length+' 个启用框重新分配文字（'+records.length+' 个原框分别分配）。每行 / 段依次放入一框，余文放对应末框。请检查各原框的分隔数量提示，核对后确认写入；原框及 JSON 尚未改变。');
+}
 function indexCanResplit(c){return !Object.hasOwn(c,'textDraft')||confirm('已手工编辑 text，拆分会重新按原文分配。请先复制手工文字，继续？');}
 function splitIndexCandidate(c,fragments=false){const i=indexState.candidates.indexOf(c);if(i<0||!indexCanResplit(c))return;const lines=(fragments?c.lines.flatMap(l=>l.parts||[l]):c.lines).map(l=>({...l}));if(fragments)lines.forEach((l,j)=>{l.prevY=lines[j-1]?.y2??c.lines[0].prevY;l.nextY=lines[j+1]?.y1??c.lines[c.lines.length-1].nextY;});indexState.candidates.splice(i,1,...lines.map(l=>({...indexCandidate([l],c.region,c.column,c.padding,fragments?'手动拆出墨迹段，请核对':'手动拆行',c.bottomPadding,c.topPadding),enabled:c.enabled})));updateIndexPreview();drawAllBoxes();}
 function mergeIndexCandidate(c){const i=indexState.candidates.indexOf(c),next=indexState.candidates[i+1];if(!next||next.column!==c.column||!c.enabled||!next.enabled)return;const merged=indexCandidate([...c.lines,...next.lines],c.region,c.column,c.padding,'手动合并，请核对',c.bottomPadding,c.topPadding);if([c,next].some(v=>Object.hasOwn(v,'textDraft'))){const allocations=buildIndexTextPlan().allocations;merged.textDraft=[allocations.get(c).text,allocations.get(next).text].join('\n');}indexState.candidates.splice(i,2,merged);updateIndexPreview();drawAllBoxes();}
@@ -529,7 +563,7 @@ function updateIndexPreview(preserveTextFocus=false){
   const insert=$('indexInsert'),previous=insert.value;insert.replaceChildren();const option=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;insert.append(o);};option('auto','原框所在位置（默认）');option('end','当前页末尾');option('start','当前页开头');allItems.filter(i=>i.page===currentToolPage&&!plan.removed.includes(i)).forEach(i=>{option('before:'+i._uid,'旧 index '+i.index+' 前');option('after:'+i._uid,'旧 index '+i.index+' 后');});if([...insert.options].some(o=>o.value===previous))insert.value=previous;
   $('indexChoose').textContent=indexState.selecting?'退出圈选':'圈选一栏';$('indexPickOld').textContent=indexState.pickingOld?'结束点选':'在 PDF 上点选旧栏框';['indexChoose','indexPickOld','indexAddOld','indexDetect','indexPadding','indexTopPadding','indexBottomPadding'].forEach(id=>$(id).disabled=indexState.busy);
   const blocking=indexBlockingItems(),explicit=indexRemovalSet().filter(i=>indexState.replacements.has(i._uid));$('indexConflictActions').hidden=!blocking.length&&!explicit.length;$('indexConflictSummary').textContent='仍重叠旧 index：'+(blocking.map(i=>i.index).join(', ')||'无')+'；额外待替换：'+(explicit.map(i=>i.index).join(', ')||'无');$('indexResolve').disabled=indexState.busy||!blocking.length;$('indexClearReplacements').disabled=indexState.busy||!explicit.length;
-  const state=indexApplyState();$('indexApply').disabled=Boolean(state.reason);$('indexApplyReason').textContent=state.reason||indexTextPlanSummary(plan);$('indexApply').textContent='确认写入 '+indexState.candidates.filter(c=>c.enabled).length+' 框 / 替换 '+plan.removed.length+' 旧框';$('indexUndo').disabled=!indexState.undo;
+  const state=indexApplyState();$('indexRedistributeText').disabled=Boolean(state.reason)||!plan.transferred.length;$('indexApply').disabled=Boolean(state.reason);$('indexApplyReason').textContent=state.reason||indexTextPlanSummary(plan);$('indexApply').textContent='确认写入 '+indexState.candidates.filter(c=>c.enabled).length+' 框 / 替换 '+plan.removed.length+' 旧框';$('indexUndo').disabled=!indexState.undo;
 }
 function captureFullState(){return {items:allItems.slice(),originals:allItems.map(item=>({item,data:clone(item)})),originalRoot:clone(_lastValidOriginalData),input:$('jsonInput').value,baseline:inputBaseline,revision:pdfToolRevision,selected:selectedPdfUid};}
 function restoreFullState(s){allItems=s.items.slice();s.originals.forEach(({item,data})=>{Object.keys(item).forEach(k=>delete item[k]);Object.assign(item,clone(data));});_lastValidOriginalData=clone(s.originalRoot);$('jsonInput').value=s.input;inputBaseline=s.baseline;pdfToolRevision=s.revision;selectedPdfUid=s.selected;}
@@ -564,10 +598,10 @@ $('retryPdfBridge').onclick=()=>{void loadPdfFromBridge(false);};
 $('cancelPdfBridge').onclick=()=>{cancelPdfBridgeLoad();pdfLoadMessage('已取消插件读取，不再接收该次后台结果；可下载 PDF 后本地加载。');};
 $('prevPage').onclick=()=>selectPdfToolPage(currentToolPage===null?1:currentToolPage);$('nextPage').onclick=()=>selectPdfToolPage(currentToolPage===null?1:currentToolPage+2);$('goPage').onclick=()=>selectPdfToolPage($('pdfPage').value);$('pdfPage').onkeydown=e=>{if(e.key==='Enter')selectPdfToolPage(e.target.value);};
 $('zoomOut').onclick=()=>setZoom(Math.max(25,Math.round(pdfZoom*100)-25));$('zoomIn').onclick=()=>setZoom(Math.min(300,Math.round(pdfZoom*100)+25));$('zoomFit').onclick=()=>setZoom(100);$('zoomValue').onchange=e=>setZoom(e.target.value);
-const actions={indexChoose:startIndexRegion,indexPickOld:startIndexOldPicking,indexClear:clearIndexRegions,indexDetect:detectIndexRegions,indexAddOld:addCheckedIndexOldFrames,indexNextTiny:locateNextTinyCandidate,indexScanTiny:()=>{indexState.tinyScan=true;updateIndexPreview();drawAllBoxes();},indexResolve:replaceIndexConflicts,indexClearReplacements:()=>{indexState.replacements.clear();updateIndexPreview();drawAllBoxes();},indexBackup:downloadIndexTextBackup,indexApply:applyIndexBatch,indexUndo:undoIndexBatch};for(const[id,handler]of Object.entries(actions))$(id).onclick=handler;
+const actions={indexChoose:startIndexRegion,indexPickOld:startIndexOldPicking,indexClear:clearIndexRegions,indexDetect:detectIndexRegions,indexAddOld:addCheckedIndexOldFrames,indexNextTiny:locateNextTinyCandidate,indexScanTiny:()=>{indexState.tinyScan=true;updateIndexPreview();drawAllBoxes();},indexResolve:replaceIndexConflicts,indexClearReplacements:()=>{indexState.replacements.clear();updateIndexPreview();drawAllBoxes();},indexBackup:downloadIndexTextBackup,indexRedistributeText:redistributeIndexText,indexApply:applyIndexBatch,indexUndo:undoIndexBatch};for(const[id,handler]of Object.entries(actions))$(id).onclick=handler;
 ['indexThreshold','indexGap','indexInk','indexMerge','indexIndent','indexFragments'].forEach(id=>$(id).addEventListener('input',()=>{invalidateIndexPreview();indexMessage('检测参数改变，请重新检测。');}));
 ['indexPadding','indexBottomPadding','indexTopPadding'].forEach(id=>$(id).addEventListener('input',updateIndexPadding));
-['indexTinyWidth','indexTinyHeight','indexTinyArea','indexTextMode','indexLiteralNewlines','indexReplace','indexType','indexLocation'].forEach(id=>$(id).addEventListener('input',()=>{updateIndexPreview();drawAllBoxes();}));
+['indexTinyWidth','indexTinyHeight','indexTinyArea','indexTextMode','indexTextSplit','indexLiteralNewlines','indexReplace','indexType','indexLocation'].forEach(id=>$(id).addEventListener('input',()=>{updateIndexPreview();drawAllBoxes();}));
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);const anchor=capturePdfAnchor();resizeTimer=setTimeout(()=>{if(indexState.drag){cancelIndexDrag();indexMessage('窗口尺寸变化，当前未完成圈选已取消，请重新圈选。');}if(pdfDoc)renderPdfPage(anchor);},180);});
 window.addEventListener('beforeunload',e=>{if(indexState.busy||indexState.candidates.length||(_lastValidOriginalData&&pdfToolRevision>1)){e.preventDefault();e.returnValue='';}});
 updateIndexPreview();if(!window.pdfjsLib)jsonMessage('PDF.js CDN 脚本未加载，JSON 功能仍可用；请检查网络后刷新。');
